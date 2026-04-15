@@ -25,12 +25,18 @@ const SUGGESTED_PROMPTS = [
   'How to resolve conflicts at work',
 ]
 
+const MODELS = [
+  { id: 'claude', label: 'Claude' },
+  { id: 'gemini', label: 'Gemini' },
+]
+
 export default function ChatInterface() {
   const [messages, setMessages] = useState<Message[]>([
     { role: 'assistant', content: WELCOME_MESSAGE },
   ])
   const [input, setInput] = useState('')
   const [isLoading, setIsLoading] = useState(false)
+  const [selectedModel, setSelectedModel] = useState('claude')
   const messagesEndRef = useRef<HTMLDivElement>(null)
   const showPrompts = messages.length === 1 && !isLoading
 
@@ -56,10 +62,12 @@ export default function ChatInterface() {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
+          'Accept': 'text/event-stream',
         },
         body: JSON.stringify({
           message: userMessage,
           history: messages,
+          model: selectedModel,
         }),
       })
 
@@ -75,12 +83,25 @@ export default function ChatInterface() {
       let buffer = ''
       let fullText = ''
 
-      // Add a placeholder assistant message that we'll update as we stream
       setMessages((prev) => [
         ...prev,
         { role: 'assistant', content: '', summary: undefined, expanded: false },
       ])
       setIsLoading(false)
+
+      const updateMessage = (text: string) => {
+        const parts = text.split(DETAILS_DELIMITER)
+        const hasDetails = parts.length >= 2
+        const summary = hasDetails ? parts[0].trim() : undefined
+        setMessages((prev) => {
+          const next = [...prev]
+          const last = next[next.length - 1]
+          if (last?.role === 'assistant') {
+            next[next.length - 1] = { ...last, content: text, summary }
+          }
+          return next
+        })
+      }
 
       while (true) {
         const { done, value } = await reader.read()
@@ -89,43 +110,18 @@ export default function ChatInterface() {
         const lines = buffer.split('\n')
         buffer = lines.pop() ?? ''
         for (const line of lines) {
-          if (!line.trim()) continue
+          if (!line.startsWith('data:')) continue
+          const jsonStr = line.slice(5).trim()
+          if (!jsonStr) continue
           try {
-            const data = JSON.parse(line) as { text?: string; done?: boolean; error?: string }
+            const data = JSON.parse(jsonStr) as { text?: string; done?: boolean; error?: string }
             if (data.error) throw new Error(data.error)
             if (data.text) {
               fullText += data.text
-              setMessages((prev) => {
-                const next = [...prev]
-                const last = next[next.length - 1]
-                if (last?.role === 'assistant') {
-                  const parts = fullText.split(DETAILS_DELIMITER)
-                  const hasDetails = parts.length >= 2
-                  const summary = hasDetails ? parts[0].trim() : undefined
-                  next[next.length - 1] = {
-                    ...last,
-                    content: fullText,
-                    ...(hasDetails && { summary }),
-                  }
-                }
-                return next
-              })
+              updateMessage(fullText)
             }
             if (data.done) {
-              const parts = fullText.split(DETAILS_DELIMITER)
-              const hasDetails = parts.length >= 2
-              const summary = hasDetails ? parts[0].trim() : undefined
-              setMessages((prev) => {
-                const next = [...prev]
-                const last = next[next.length - 1]
-                if (last?.role === 'assistant')
-                  next[next.length - 1] = {
-                    ...last,
-                    content: fullText,
-                    summary: hasDetails ? summary : undefined,
-                  }
-                return next
-              })
+              updateMessage(fullText)
             }
           } catch (parseErr) {
             if (parseErr instanceof SyntaxError) continue
@@ -262,6 +258,19 @@ export default function ChatInterface() {
       </div>
 
       <div className="input-container">
+        <div className="model-selector">
+          {MODELS.map((m) => (
+            <button
+              key={m.id}
+              type="button"
+              className={`model-btn ${selectedModel === m.id ? 'active' : ''}`}
+              onClick={() => setSelectedModel(m.id)}
+              disabled={isLoading}
+            >
+              {m.label}
+            </button>
+          ))}
+        </div>
         <form onSubmit={handleSubmit} className="input-form">
           <div className="input-wrapper">
             <textarea

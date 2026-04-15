@@ -311,9 +311,44 @@ a {
 }
 
 .input-container {
-  padding: 20px 24px;
+  padding: 12px 24px 20px;
   background: var(--r2-bg-warm);
   border-top: 1px solid var(--r2-border);
+}
+
+.model-selector {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.model-btn {
+  padding: 6px 14px;
+  border: 1px solid var(--r2-border-strong);
+  border-radius: 16px;
+  background: var(--r2-bg-card);
+  color: var(--r2-text-muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.model-btn:hover:not(:disabled) {
+  border-color: var(--r2-primary);
+  color: var(--r2-primary);
+}
+
+.model-btn.active {
+  background: var(--r2-primary);
+  color: #fff;
+  border-color: var(--r2-primary);
+}
+
+.model-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 .input-form {

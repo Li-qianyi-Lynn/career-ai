@@ -39,3 +39,6 @@ yarn-error.log*
 /coverage
 .env*.local
 .env
+/.next
+/node_modules
+
