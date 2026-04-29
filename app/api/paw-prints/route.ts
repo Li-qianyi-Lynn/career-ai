@@ -1,4 +1,4 @@
-import { PawPrint, PAW_PRINT_TYPES } from '@/lib/paw-prints'
+import { PAW_PRINT_TYPES, PawPrint } from '@/lib/paw-prints'
 import { getSupabaseAdmin } from '@/lib/supabase-server'
 import { NextRequest, NextResponse } from 'next/server'
 
