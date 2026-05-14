@@ -304,6 +304,65 @@ a {
   box-shadow: 0 0 0 2px rgba(107, 45, 60, 0.25);
 }
 
+.message.assistant .message-content .feedback-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--r2-border);
+  font-size: 0.85rem;
+  color: var(--r2-text-muted);
+}
+
+.message.assistant .message-content .feedback-label {
+  font-style: italic;
+}
+
+.message.assistant .message-content .feedback-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid var(--r2-border-strong);
+  border-radius: 8px;
+  color: var(--r2-text-muted);
+  cursor: pointer;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.message.assistant .message-content .feedback-btn:hover {
+  background: rgba(107, 45, 60, 0.08);
+  border-color: var(--r2-primary);
+  color: var(--r2-primary);
+}
+
+.message.assistant .message-content .feedback-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.message.assistant .message-content .feedback-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(107, 45, 60, 0.25);
+}
+
+.message.assistant .message-content .feedback-thanks {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--r2-primary);
+  font-weight: 500;
+}
+
+.message.assistant .message-content .feedback-error {
+  color: #b03a4a;
+  font-style: italic;
+}
+
 .message.assistant .message-content hr {
   border: none;
   border-top: 1px solid var(--r2-border-strong);
