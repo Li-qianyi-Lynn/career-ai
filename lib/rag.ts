@@ -7,6 +7,7 @@ export type DocChunk = {
   file: string
   text: string
   embedding?: number[]
+  score?: number
 }
 
 const EMBEDDINGS_PATH = path.join(process.cwd(), 'knowledge-base', 'embeddings.json')
@@ -95,7 +96,7 @@ export async function retrieve(
     score: cosineSimilarity(chunk.embedding!, queryEmbedding),
   }))
   withScore.sort((a, b) => b.score - a.score)
-  return withScore.slice(0, topK).map((x) => x.chunk)
+  return withScore.slice(0, topK).map((x) => ({ ...x.chunk, score: x.score }))
 }
 
 /** Build context string from retrieved chunks for the system prompt */

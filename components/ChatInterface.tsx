@@ -13,6 +13,8 @@ interface Message {
   /** When set, show summary first and "More details" to expand */
   summary?: string
   expanded?: boolean
+  /** Server-issued request ID, tying this message to its backend log/trace */
+  requestId?: string
 }
 
 const WELCOME_MESSAGE =
@@ -68,6 +70,8 @@ export default function ChatInterface() {
         throw new Error(errData.error || 'Request failed')
       }
 
+      const requestId = response.headers.get('X-Request-ID') ?? undefined
+
       const reader = response.body?.getReader()
       const decoder = new TextDecoder()
       if (!reader) throw new Error('No response body')
@@ -78,7 +82,7 @@ export default function ChatInterface() {
       // Add a placeholder assistant message that we'll update as we stream
       setMessages((prev) => [
         ...prev,
-        { role: 'assistant', content: '', summary: undefined, expanded: false },
+        { role: 'assistant', content: '', summary: undefined, expanded: false, requestId },
       ])
       setIsLoading(false)
 
