@@ -5,10 +5,13 @@ import {
   retrieve,
 } from '@/lib/rag'
 import Anthropic from '@anthropic-ai/sdk'
+import { randomUUID } from 'crypto'
 import { NextRequest, NextResponse } from 'next/server'
 import OpenAI from 'openai'
 
 export async function POST(request: NextRequest) {
+  const requestId = randomUUID()
+  const startTime = Date.now()
   try {
     const { message, history } = await request.json()
 
@@ -26,6 +29,8 @@ export async function POST(request: NextRequest) {
 
     // RAG: retrieve relevant chunks if embeddings exist and OpenAI key is set
     let knowledgeBase: string
+    let ragMode: 'rag' | 'fallback_full' | 'fallback_no_key' = 'fallback_no_key'
+    let retrievedChunks: { id: string; file: string; score: number }[] = []
     const openaiKey = process.env.OPENAI_API_KEY
     const hasEmbeddings = loadEmbeddings().length > 0
 
@@ -34,13 +39,30 @@ export async function POST(request: NextRequest) {
       const chunks = await retrieve(message, { openai, topK: 6 })
       if (chunks.length > 0) {
         knowledgeBase = buildContextFromChunks(chunks)
-        console.log('[RAG] Using RAG retrieval')
+        retrievedChunks = chunks.map((c) => ({
+          id: c.id,
+          file: c.file,
+          score: Number((c.score ?? 0).toFixed(4)),
+        }))
+        ragMode = 'rag'
       } else {
         knowledgeBase = loadFullKnowledgeBase()
+        ragMode = 'fallback_full'
       }
     } else {
       knowledgeBase = loadFullKnowledgeBase()
     }
+
+    console.log(
+      JSON.stringify({
+        event: 'rag_retrieval',
+        requestId,
+        timestamp: new Date().toISOString(),
+        mode: ragMode,
+        query: message,
+        retrievedChunks,
+      })
+    )
 
     // Build system prompt (v3 — Enhanced with CoT, Output Schema, Guardrails, Few-Shot, Self-Eval)
     const systemPrompt = `
@@ -270,15 +292,36 @@ Before sending your response, verify:
     })
 
     const encoder = new TextEncoder()
+    let fullResponse = ''
     const readable = new ReadableStream({
       start(controller) {
         stream.on('text', (textDelta: string) => {
+          fullResponse += textDelta
           controller.enqueue(encoder.encode(JSON.stringify({ text: textDelta }) + '\n'))
         })
         stream.on('error', (err: Error) => {
+          console.log(
+            JSON.stringify({
+              event: 'rag_response_error',
+              requestId,
+              timestamp: new Date().toISOString(),
+              durationMs: Date.now() - startTime,
+              error: err.message,
+            })
+          )
           controller.error(err)
         })
         stream.done().then(() => {
+          console.log(
+            JSON.stringify({
+              event: 'rag_response',
+              requestId,
+              timestamp: new Date().toISOString(),
+              durationMs: Date.now() - startTime,
+              responseLength: fullResponse.length,
+              responsePreview: fullResponse.slice(0, 200),
+            })
+          )
           controller.enqueue(encoder.encode(JSON.stringify({ done: true }) + '\n'))
           controller.close()
         }).catch((err) => {
@@ -292,16 +335,27 @@ Before sending your response, verify:
         'Content-Type': 'application/x-ndjson; charset=utf-8',
         'Cache-Control': 'no-cache',
         Connection: 'keep-alive',
+        'X-Request-ID': requestId,
+        'Access-Control-Expose-Headers': 'X-Request-ID',
       },
     })
   } catch (error: any) {
-    console.error('Error calling Claude API:', error)
+    console.error(
+      JSON.stringify({
+        event: 'chat_error',
+        requestId,
+        timestamp: new Date().toISOString(),
+        durationMs: Date.now() - startTime,
+        error: error.message,
+      })
+    )
     return NextResponse.json(
       {
         error: 'Failed to get response',
         details: error.message,
+        requestId,
       },
-      { status: 500 }
+      { status: 500, headers: { 'X-Request-ID': requestId } }
     )
   }
 }

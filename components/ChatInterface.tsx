@@ -1,6 +1,15 @@
 'use client'
 
-import { Bot, ChevronDown, Send, Sparkles, User } from 'lucide-react'
+import {
+  Bot,
+  ChevronDown,
+  Check,
+  Send,
+  Sparkles,
+  ThumbsDown,
+  ThumbsUp,
+  User,
+} from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
@@ -13,6 +22,8 @@ interface Message {
   /** When set, show summary first and "More details" to expand */
   summary?: string
   expanded?: boolean
+  /** Server-issued request ID, tying this message to its backend log/trace */
+  requestId?: string
 }
 
 const WELCOME_MESSAGE =
@@ -31,8 +42,38 @@ export default function ChatInterface() {
   ])
   const [input, setInput] = useState('')
   const [isLoading, setIsLoading] = useState(false)
+  const [feedbackByRequestId, setFeedbackByRequestId] = useState<
+    Record<string, 'sending' | 'sent' | 'error'>
+  >({})
   const messagesEndRef = useRef<HTMLDivElement>(null)
   const showPrompts = messages.length === 1 && !isLoading
+
+  const submitFeedback = async (
+    requestId: string,
+    rating: 'thumbs_up' | 'thumbs_down',
+    query: string,
+    responsePreview: string
+  ) => {
+    if (feedbackByRequestId[requestId]) return
+    setFeedbackByRequestId((prev) => ({ ...prev, [requestId]: 'sending' }))
+    try {
+      const res = await fetch('/api/feedback', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          requestId,
+          rating,
+          query,
+          responsePreview: responsePreview.slice(0, 200),
+        }),
+      })
+      if (!res.ok) throw new Error(`feedback failed: ${res.status}`)
+      setFeedbackByRequestId((prev) => ({ ...prev, [requestId]: 'sent' }))
+    } catch (err) {
+      console.error('feedback error', err)
+      setFeedbackByRequestId((prev) => ({ ...prev, [requestId]: 'error' }))
+    }
+  }
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' })
@@ -68,6 +109,8 @@ export default function ChatInterface() {
         throw new Error(errData.error || 'Request failed')
       }
 
+      const requestId = response.headers.get('X-Request-ID') ?? undefined
+
       const reader = response.body?.getReader()
       const decoder = new TextDecoder()
       if (!reader) throw new Error('No response body')
@@ -78,7 +121,7 @@ export default function ChatInterface() {
       // Add a placeholder assistant message that we'll update as we stream
       setMessages((prev) => [
         ...prev,
-        { role: 'assistant', content: '', summary: undefined, expanded: false },
+        { role: 'assistant', content: '', summary: undefined, expanded: false, requestId },
       ])
       setIsLoading(false)
 
@@ -219,6 +262,74 @@ export default function ChatInterface() {
                       <ChevronDown size={16} strokeWidth={2} aria-hidden />
                     </button>
                   )}
+                  {message.requestId &&
+                    message.content &&
+                    (() => {
+                      const status = feedbackByRequestId[message.requestId]
+                      const priorUser = messages[index - 1]
+                      const userQuery =
+                        priorUser?.role === 'user' ? priorUser.content : ''
+                      return (
+                        <div className="feedback-row">
+                          {status === 'sent' ? (
+                            <span className="feedback-thanks">
+                              <Check size={14} strokeWidth={2.4} aria-hidden />
+                              Thanks for letting me know
+                            </span>
+                          ) : status === 'error' ? (
+                            <span className="feedback-error">
+                              Couldn't save feedback — try again later
+                            </span>
+                          ) : (
+                            <>
+                              <span className="feedback-label">
+                                Was this helpful?
+                              </span>
+                              <button
+                                type="button"
+                                className="feedback-btn"
+                                disabled={status === 'sending'}
+                                aria-label="Thumbs up"
+                                onClick={() =>
+                                  submitFeedback(
+                                    message.requestId!,
+                                    'thumbs_up',
+                                    userQuery,
+                                    message.content
+                                  )
+                                }
+                              >
+                                <ThumbsUp
+                                  size={14}
+                                  strokeWidth={2}
+                                  aria-hidden
+                                />
+                              </button>
+                              <button
+                                type="button"
+                                className="feedback-btn"
+                                disabled={status === 'sending'}
+                                aria-label="Thumbs down"
+                                onClick={() =>
+                                  submitFeedback(
+                                    message.requestId!,
+                                    'thumbs_down',
+                                    userQuery,
+                                    message.content
+                                  )
+                                }
+                              >
+                                <ThumbsDown
+                                  size={14}
+                                  strokeWidth={2}
+                                  aria-hidden
+                                />
+                              </button>
+                            </>
+                          )}
+                        </div>
+                      )
+                    })()}
                 </>
               ) : (
                 message.content
