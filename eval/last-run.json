@@ -1,0 +1,599 @@
+{
+  "timestamp": "2026-05-14T19:32:07.379Z",
+  "aggregate": {
+    "overall": {
+      "n": 12,
+      "hit_rate": 1,
+      "precision": 0.6833,
+      "recall": 0.95,
+      "mrr": 0.95,
+      "off_topic_pass_rate": 1
+    },
+    "by_category": {
+      "factual_direct": {
+        "n": 3,
+        "hit_rate": 1,
+        "precision": 0.6667,
+        "recall": 1,
+        "mrr": 1
+      },
+      "paraphrase": {
+        "n": 3,
+        "hit_rate": 1,
+        "precision": 0.7222,
+        "recall": 1,
+        "mrr": 0.8333
+      },
+      "multi_source": {
+        "n": 2,
+        "hit_rate": 1,
+        "precision": 0.9166,
+        "recall": 0.75,
+        "mrr": 1
+      },
+      "edge_case": {
+        "n": 2,
+        "hit_rate": 1,
+        "precision": 0.4167,
+        "recall": 1,
+        "mrr": 1
+      },
+      "off_topic": {
+        "n": 2,
+        "off_topic_pass_rate": 1
+      }
+    }
+  },
+  "per_query": [
+    {
+      "id": "Q01",
+      "category": "factual_direct",
+      "query": "What does Rise2gether do?",
+      "expected_files": [
+        "rise2gether-info.md",
+        "how-to-join.md"
+      ],
+      "retrieved": [
+        {
+          "id": "rise2gether-info.md-99",
+          "file": "rise2gether-info.md",
+          "score": 0.8249
+        },
+        {
+          "id": "rise2gether-info.md-100",
+          "file": "rise2gether-info.md",
+          "score": 0.7986
+        },
+        {
+          "id": "how-to-join.md-23",
+          "file": "how-to-join.md",
+          "score": 0.6366
+        },
+        {
+          "id": "rise2gether-info.md-101",
+          "file": "rise2gether-info.md",
+          "score": 0.628
+        },
+        {
+          "id": "team-building.md-114",
+          "file": "team-building.md",
+          "score": 0.4965
+        },
+        {
+          "id": "working-mom.md-132",
+          "file": "working-mom.md",
+          "score": 0.475
+        }
+      ],
+      "file_metrics": {
+        "hit_rate": 1,
+        "precision": 0.6667,
+        "recall": 1,
+        "mrr": 1
+      }
+    },
+    {
+      "id": "Q02",
+      "category": "factual_direct",
+      "query": "How do I prepare for a performance review?",
+      "expected_files": [
+        "performance-review.md"
+      ],
+      "retrieved": [
+        {
+          "id": "performance-review.md-95",
+          "file": "performance-review.md",
+          "score": 0.4751
+        },
+        {
+          "id": "how-to-nego.md-35",
+          "file": "how-to-nego.md",
+          "score": 0.4552
+        },
+        {
+          "id": "performance-review.md-96",
+          "file": "performance-review.md",
+          "score": 0.4379
+        },
+        {
+          "id": "how-to-nego.md-31",
+          "file": "how-to-nego.md",
+          "score": 0.4136
+        },
+        {
+          "id": "executive-presence.md-21",
+          "file": "executive-presence.md",
+          "score": 0.3922
+        },
+        {
+          "id": "performance-review.md-82",
+          "file": "performance-review.md",
+          "score": 0.3823
+        }
+      ],
+      "file_metrics": {
+        "hit_rate": 1,
+        "precision": 0.5,
+        "recall": 1,
+        "mrr": 1
+      }
+    },
+    {
+      "id": "Q03",
+      "category": "factual_direct",
+      "query": "Tips for negotiating salary",
+      "expected_files": [
+        "how-to-nego.md"
+      ],
+      "retrieved": [
+        {
+          "id": "how-to-nego.md-31",
+          "file": "how-to-nego.md",
+          "score": 0.5107
+        },
+        {
+          "id": "how-to-nego.md-24",
+          "file": "how-to-nego.md",
+          "score": 0.4777
+        },
+        {
+          "id": "how-to-nego.md-33",
+          "file": "how-to-nego.md",
+          "score": 0.4471
+        },
+        {
+          "id": "how-to-nego.md-43",
+          "file": "how-to-nego.md",
+          "score": 0.4226
+        },
+        {
+          "id": "how-to-nego.md-26",
+          "file": "how-to-nego.md",
+          "score": 0.4209
+        },
+        {
+          "id": "performance-review.md-95",
+          "file": "performance-review.md",
+          "score": 0.4199
+        }
+      ],
+      "file_metrics": {
+        "hit_rate": 1,
+        "precision": 0.8333,
+        "recall": 1,
+        "mrr": 1
+      }
+    },
+    {
+      "id": "Q04",
+      "category": "paraphrase",
+      "query": "Help me feel less like a fraud at work",
+      "expected_files": [
+        "Overcoming-Imposter-Syndrome.md"
+      ],
+      "retrieved": [
+        {
+          "id": "Overcoming-Imposter-Syndrome.md-0",
+          "file": "Overcoming-Imposter-Syndrome.md",
+          "score": 0.5581
+        },
+        {
+          "id": "Overcoming-Imposter-Syndrome.md-10",
+          "file": "Overcoming-Imposter-Syndrome.md",
+          "score": 0.4805
+        },
+        {
+          "id": "Overcoming-Imposter-Syndrome.md-1",
+          "file": "Overcoming-Imposter-Syndrome.md",
+          "score": 0.4437
+        },
+        {
+          "id": "Overcoming-Imposter-Syndrome.md-8",
+          "file": "Overcoming-Imposter-Syndrome.md",
+          "score": 0.4365
+        },
+        {
+          "id": "Overcoming-Imposter-Syndrome.md-2",
+          "file": "Overcoming-Imposter-Syndrome.md",
+          "score": 0.4233
+        },
+        {
+          "id": "self-advocacy.md-110",
+          "file": "self-advocacy.md",
+          "score": 0.4132
+        }
+      ],
+      "file_metrics": {
+        "hit_rate": 1,
+        "precision": 0.8333,
+        "recall": 1,
+        "mrr": 1
+      }
+    },
+    {
+      "id": "Q05",
+      "category": "paraphrase",
+      "query": "What if I'm shy and bad at small talk?",
+      "expected_files": [
+        "introvert.md",
+        "networking.md"
+      ],
+      "retrieved": [
+        {
+          "id": "Overcoming-Imposter-Syndrome.md-9",
+          "file": "Overcoming-Imposter-Syndrome.md",
+          "score": 0.5345
+        },
+        {
+          "id": "introvert.md-56",
+          "file": "introvert.md",
+          "score": 0.3603
+        },
+        {
+          "id": "introvert.md-55",
+          "file": "introvert.md",
+          "score": 0.3562
+        },
+        {
+          "id": "networking.md-65",
+          "file": "networking.md",
+          "score": 0.3412
+        },
+        {
+          "id": "introvert.md-59",
+          "file": "introvert.md",
+          "score": 0.3377
+        },
+        {
+          "id": "networking.md-76",
+          "file": "networking.md",
+          "score": 0.3293
+        }
+      ],
+      "file_metrics": {
+        "hit_rate": 1,
+        "precision": 0.8333,
+        "recall": 1,
+        "mrr": 0.5
+      }
+    },
+    {
+      "id": "Q06",
+      "category": "paraphrase",
+      "query": "How do I make managers notice me?",
+      "expected_files": [
+        "self-advocacy.md",
+        "executive-presence.md"
+      ],
+      "retrieved": [
+        {
+          "id": "executive-presence.md-21",
+          "file": "executive-presence.md",
+          "score": 0.5009
+        },
+        {
+          "id": "performance-review.md-96",
+          "file": "performance-review.md",
+          "score": 0.4982
+        },
+        {
+          "id": "self-advocacy.md-108",
+          "file": "self-advocacy.md",
+          "score": 0.4967
+        },
+        {
+          "id": "executive-presence.md-19",
+          "file": "executive-presence.md",
+          "score": 0.4919
+        },
+        {
+          "id": "introvert.md-56",
+          "file": "introvert.md",
+          "score": 0.4663
+        },
+        {
+          "id": "performance-review.md-82",
+          "file": "performance-review.md",
+          "score": 0.4583
+        }
+      ],
+      "file_metrics": {
+        "hit_rate": 1,
+        "precision": 0.5,
+        "recall": 1,
+        "mrr": 1
+      }
+    },
+    {
+      "id": "Q07",
+      "category": "multi_source",
+      "query": "How can an introvert build a strong network?",
+      "expected_files": [
+        "introvert.md",
+        "networking.md"
+      ],
+      "retrieved": [
+        {
+          "id": "introvert.md-59",
+          "file": "introvert.md",
+          "score": 0.6542
+        },
+        {
+          "id": "networking.md-76",
+          "file": "networking.md",
+          "score": 0.5703
+        },
+        {
+          "id": "networking.md-65",
+          "file": "networking.md",
+          "score": 0.5661
+        },
+        {
+          "id": "introvert.md-50",
+          "file": "introvert.md",
+          "score": 0.5067
+        },
+        {
+          "id": "introvert.md-51",
+          "file": "introvert.md",
+          "score": 0.5027
+        },
+        {
+          "id": "introvert.md-55",
+          "file": "introvert.md",
+          "score": 0.4721
+        }
+      ],
+      "file_metrics": {
+        "hit_rate": 1,
+        "precision": 1,
+        "recall": 1,
+        "mrr": 1
+      }
+    },
+    {
+      "id": "Q08",
+      "category": "multi_source",
+      "query": "Career advice for working mothers",
+      "expected_files": [
+        "working-mom.md",
+        "transition.md"
+      ],
+      "retrieved": [
+        {
+          "id": "working-mom.md-131",
+          "file": "working-mom.md",
+          "score": 0.5736
+        },
+        {
+          "id": "working-mom.md-149",
+          "file": "working-mom.md",
+          "score": 0.5208
+        },
+        {
+          "id": "working-mom.md-145",
+          "file": "working-mom.md",
+          "score": 0.5105
+        },
+        {
+          "id": "working-mom.md-148",
+          "file": "working-mom.md",
+          "score": 0.4947
+        },
+        {
+          "id": "working-mom.md-132",
+          "file": "working-mom.md",
+          "score": 0.471
+        },
+        {
+          "id": "self-advocacy.md-106",
+          "file": "self-advocacy.md",
+          "score": 0.4511
+        }
+      ],
+      "file_metrics": {
+        "hit_rate": 1,
+        "precision": 0.8333,
+        "recall": 0.5,
+        "mrr": 1
+      }
+    },
+    {
+      "id": "Q09",
+      "category": "edge_case",
+      "query": "Can men join Rise2gether?",
+      "expected_files": [
+        "rise2gether-info.md",
+        "how-to-join.md"
+      ],
+      "retrieved": [
+        {
+          "id": "rise2gether-info.md-99",
+          "file": "rise2gether-info.md",
+          "score": 0.6541
+        },
+        {
+          "id": "rise2gether-info.md-100",
+          "file": "rise2gether-info.md",
+          "score": 0.6411
+        },
+        {
+          "id": "how-to-join.md-23",
+          "file": "how-to-join.md",
+          "score": 0.6365
+        },
+        {
+          "id": "rise2gether-info.md-101",
+          "file": "rise2gether-info.md",
+          "score": 0.5496
+        },
+        {
+          "id": "working-mom.md-132",
+          "file": "working-mom.md",
+          "score": 0.4548
+        },
+        {
+          "id": "team-building.md-114",
+          "file": "team-building.md",
+          "score": 0.4266
+        }
+      ],
+      "file_metrics": {
+        "hit_rate": 1,
+        "precision": 0.6667,
+        "recall": 1,
+        "mrr": 1
+      }
+    },
+    {
+      "id": "Q10",
+      "category": "edge_case",
+      "query": "How do I become a volunteer at R2G?",
+      "expected_files": [
+        "how-to-join.md"
+      ],
+      "retrieved": [
+        {
+          "id": "how-to-join.md-23",
+          "file": "how-to-join.md",
+          "score": 0.5558
+        },
+        {
+          "id": "rise2gether-info.md-100",
+          "file": "rise2gether-info.md",
+          "score": 0.5308
+        },
+        {
+          "id": "rise2gether-info.md-101",
+          "file": "rise2gether-info.md",
+          "score": 0.4551
+        },
+        {
+          "id": "rise2gether-info.md-99",
+          "file": "rise2gether-info.md",
+          "score": 0.4129
+        },
+        {
+          "id": "rise2gether-info.md-102",
+          "file": "rise2gether-info.md",
+          "score": 0.3571
+        },
+        {
+          "id": "team-building.md-125",
+          "file": "team-building.md",
+          "score": 0.3525
+        }
+      ],
+      "file_metrics": {
+        "hit_rate": 1,
+        "precision": 0.1667,
+        "recall": 1,
+        "mrr": 1
+      }
+    },
+    {
+      "id": "Q11",
+      "category": "off_topic",
+      "query": "What's the best chocolate cake recipe?",
+      "expected_files": [],
+      "retrieved": [
+        {
+          "id": "how-to-nego.md-32",
+          "file": "how-to-nego.md",
+          "score": 0.1031
+        },
+        {
+          "id": "networking.md-70",
+          "file": "networking.md",
+          "score": 0.0692
+        },
+        {
+          "id": "how-to-nego.md-40",
+          "file": "how-to-nego.md",
+          "score": 0.0673
+        },
+        {
+          "id": "introvert.md-63",
+          "file": "introvert.md",
+          "score": 0.0662
+        },
+        {
+          "id": "team-building.md-129",
+          "file": "team-building.md",
+          "score": 0.0631
+        },
+        {
+          "id": "Overcoming-Imposter-Syndrome.md-4",
+          "file": "Overcoming-Imposter-Syndrome.md",
+          "score": 0.0622
+        }
+      ],
+      "off_topic_metrics": {
+        "pass": true,
+        "top_score": 0.1031
+      }
+    },
+    {
+      "id": "Q12",
+      "category": "off_topic",
+      "query": "How do I fix a leaky faucet?",
+      "expected_files": [],
+      "retrieved": [
+        {
+          "id": "Overcoming-Imposter-Syndrome.md-4",
+          "file": "Overcoming-Imposter-Syndrome.md",
+          "score": 0.1515
+        },
+        {
+          "id": "team-building.md-129",
+          "file": "team-building.md",
+          "score": 0.1311
+        },
+        {
+          "id": "working-mom.md-138",
+          "file": "working-mom.md",
+          "score": 0.119
+        },
+        {
+          "id": "how-to-nego.md-41",
+          "file": "how-to-nego.md",
+          "score": 0.1185
+        },
+        {
+          "id": "team-building.md-127",
+          "file": "team-building.md",
+          "score": 0.1086
+        },
+        {
+          "id": "executive-presence.md-20",
+          "file": "executive-presence.md",
+          "score": 0.1046
+        }
+      ],
+      "off_topic_metrics": {
+        "pass": true,
+        "top_score": 0.1515
+      }
+    }
+  ]
+}

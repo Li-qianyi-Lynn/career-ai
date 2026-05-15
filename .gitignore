@@ -34,3 +34,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# eval artifacts that may contain user data — never commit
+/eval/production-failures.json
+/eval/reports/
