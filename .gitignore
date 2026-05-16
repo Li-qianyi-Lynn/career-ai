@@ -37,4 +37,6 @@ next-env.d.ts
 
 # eval artifacts that may contain user data — never commit
 /eval/production-failures.json
+/eval/last-run-feedback.json
 /eval/reports/
+/eval/.cache/

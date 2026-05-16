@@ -8,7 +8,9 @@
     "start": "next start",
     "lint": "next lint",
     "generate-embeddings": "tsx scripts/generate-embeddings.ts",
-    "eval:retrieval": "tsx eval/run-retrieval.ts"
+    "eval:retrieval": "tsx eval/run-retrieval.ts",
+    "eval:generation": "tsx eval/run-generation.ts",
+    "eval:feedback": "tsx eval/run-feedback.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.71.2",

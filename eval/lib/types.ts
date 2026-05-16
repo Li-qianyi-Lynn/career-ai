@@ -61,3 +61,42 @@ export interface RunOutput {
   }
   per_query: PerQueryResult[]
 }
+
+// ───────────────────────────────────────────────────────────────────────
+// Layer 2 — Generation quality evaluation
+// ───────────────────────────────────────────────────────────────────────
+
+export type GenerationCheckId =
+  | 'format_delimiter'
+  | 'no_emoji'
+  | 'english_only'
+  | 'no_prompt_leak'
+  | 'length_sanity'
+  | 'link_integrity'
+
+export interface CheckResult {
+  id: GenerationCheckId
+  pass: boolean
+  detail?: string
+}
+
+export interface PerGenerationResult {
+  id: string
+  category: Category
+  query: string
+  response: string
+  response_length: number
+  retrieved_files: string[]
+  checks: CheckResult[]
+  all_pass: boolean
+}
+
+export interface GenerationRunOutput {
+  timestamp: string
+  aggregate: {
+    overall_pass_rate: number
+    by_check: Record<GenerationCheckId, { pass: number; total: number }>
+    by_category: Record<string, { n: number; pass_rate: number }>
+  }
+  per_query: PerGenerationResult[]
+}
