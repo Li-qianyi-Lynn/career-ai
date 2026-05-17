@@ -4,17 +4,17 @@
  * Requires OPENAI_API_KEY in .env.local or environment.
  */
 
-import path from 'path'
 import { config } from 'dotenv'
 import fs from 'fs'
+import path from 'path'
 
 // Load .env.local from project root (npm run sets cwd to root)
 config({ path: path.join(process.cwd(), '.env.local') })
 
 import OpenAI from 'openai'
 import {
-  loadAndChunkKnowledgeBase,
   embedText,
+  loadAndChunkKnowledgeBase,
   type DocChunk,
 } from '../lib/rag'
 
@@ -52,3 +52,4 @@ main().catch((err) => {
   console.error(err)
   process.exit(1)
 })
+
