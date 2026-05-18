@@ -354,7 +354,7 @@ a {
 }
 
 .message.assistant .message-content .feedback-btn:hover {
-  background: rgba(107, 45, 60, 0.08);
+  background: oklch(0.380 0.055 148 / 0.08);
   border-color: var(--r2-primary);
   color: var(--r2-primary);
 }
@@ -366,7 +366,7 @@ a {
 
 .message.assistant .message-content .feedback-btn:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 2px rgba(107, 45, 60, 0.25);
+  box-shadow: 0 0 0 2px oklch(0.380 0.055 148 / 0.25);
 }
 
 .message.assistant .message-content .feedback-thanks {
@@ -378,7 +378,7 @@ a {
 }
 
 .message.assistant .message-content .feedback-error {
-  color: #b03a4a;
+  color: var(--r2-accent);
   font-style: italic;
 }
 
