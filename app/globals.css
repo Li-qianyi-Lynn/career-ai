@@ -103,7 +103,7 @@ a {
 
 .chat-header {
   position: relative;
-  background: var(--r2-bg-card);
+  background: var(--r2-header-bg);
   color: var(--r2-text);
   padding: 16px 24px;
   text-align: center;
