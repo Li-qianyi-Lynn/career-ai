@@ -5,11 +5,11 @@ import {
   ChevronDown,
   Check,
   Send,
-  Sparkles,
   ThumbsDown,
   ThumbsUp,
   User,
 } from 'lucide-react'
+import Image from 'next/image'
 import { useEffect, useRef, useState } from 'react'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
@@ -27,7 +27,7 @@ interface Message {
 }
 
 const WELCOME_MESSAGE =
-  "Hi there! I'm your Rise2gether career coach — here to help with anything about the program or your career journey. What's on your mind today?"
+  "Hi. I'm your Rise2gether career coach, here to help with anything about the program or your career journey. What's on your mind today?"
 
 const SUGGESTED_PROMPTS = [
   'What is Rise2gether?',
@@ -187,7 +187,7 @@ export default function ChatInterface() {
             {
               role: 'assistant',
               content:
-                "Something went wrong on my side — could you try again in a moment? I'm here whenever you're ready.",
+                "Try sending that again in a moment. Something went wrong on my side, but I'm here whenever you're ready.",
             },
           ]
         }
@@ -196,7 +196,7 @@ export default function ChatInterface() {
           {
             role: 'assistant',
             content:
-              "Something went wrong on my side — could you try again in a moment? I'm here whenever you're ready.",
+              "Try sending that again in a moment. Something went wrong on my side, but I'm here whenever you're ready.",
           },
         ]
       })
@@ -221,7 +221,14 @@ export default function ChatInterface() {
     <div className="chat-container">
       <div className="chat-header">
         <div className="header-icon-wrap">
-          <Sparkles size={22} strokeWidth={2} className="header-sparkles" />
+          <Image
+            src="/rise2gether-logo.png"
+            alt="Rise2gether"
+            width={56}
+            height={56}
+            priority
+            className="header-logo"
+          />
         </div>
         <h1>Rise2gether AI Career Coach</h1>
         <p>Your friendly career development partner</p>
@@ -278,7 +285,7 @@ export default function ChatInterface() {
                             </span>
                           ) : status === 'error' ? (
                             <span className="feedback-error">
-                              Couldn't save feedback — try again later
+                              Couldn't save feedback. Try again in a moment.
                             </span>
                           ) : (
                             <>
@@ -364,7 +371,7 @@ export default function ChatInterface() {
                 <div className="loading-dot" aria-hidden />
                 <div className="loading-dot" aria-hidden />
                 <div className="loading-dot" aria-hidden />
-                <span className="loading-text">Thinking...</span>
+                <span className="loading-text">Thinking</span>
               </div>
             </div>
           </div>
@@ -384,7 +391,7 @@ export default function ChatInterface() {
                   handleSubmit(e)
                 }
               }}
-              placeholder="Ask anything about your career or Rise2gether..."
+              placeholder="Ask anything about your career or Rise2gether"
               rows={1}
               disabled={isLoading}
               aria-label="Message"
