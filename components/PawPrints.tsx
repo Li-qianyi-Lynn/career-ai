@@ -1,7 +1,8 @@
 'use client'
 
 import { PAW_PRINT_TYPES, PawPrint, PawPrintType } from '@/lib/paw-prints'
-import { useCallback, useEffect, useState } from 'react'
+import { X } from 'lucide-react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 
 /** Simple paw SVG (cat-style) */
 function PawIcon({ className }: { className?: string }) {
@@ -40,6 +41,41 @@ export default function PawPrints() {
     content: '',
     nickname: '',
   })
+  const closeButtonRef = useRef<HTMLButtonElement>(null)
+  const modalRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    if (!open) return
+    const previouslyFocused = document.activeElement as HTMLElement | null
+    closeButtonRef.current?.focus()
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setOpen(false)
+        return
+      }
+      if (e.key === 'Tab' && modalRef.current) {
+        const focusables = modalRef.current.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )
+        const list = Array.from(focusables)
+        if (list.length === 0) return
+        const first = list[0]
+        const last = list[list.length - 1]
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault()
+          last.focus()
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault()
+          first.focus()
+        }
+      }
+    }
+    document.addEventListener('keydown', handleKeyDown)
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown)
+      previouslyFocused?.focus?.()
+    }
+  }, [open])
 
   const fetchList = useCallback(async () => {
     setLoading(true)
@@ -113,6 +149,7 @@ export default function PawPrints() {
           role="presentation"
         >
           <div
+            ref={modalRef}
             className="paw-modal"
             onClick={(e) => e.stopPropagation()}
             role="dialog"
@@ -125,12 +162,13 @@ export default function PawPrints() {
                 Leave a paw print
               </h2>
               <button
+                ref={closeButtonRef}
                 type="button"
                 className="paw-modal-close"
                 onClick={() => setOpen(false)}
                 aria-label="Close"
               >
-                ×
+                <X size={18} strokeWidth={2} aria-hidden />
               </button>
             </div>
 
