@@ -1,18 +1,19 @@
 'use client'
 
 import {
-  Bot,
   ChevronDown,
   Check,
+  Flame,
   Send,
-  Sparkles,
   ThumbsDown,
   ThumbsUp,
   User,
 } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
+import Image from 'next/image'
+import { memo, useCallback, useEffect, useRef, useState } from 'react'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
+import PawPrints from './PawPrints'
 
 const DETAILS_DELIMITER = '\n---DETAILS---\n'
 
@@ -27,7 +28,7 @@ interface Message {
 }
 
 const WELCOME_MESSAGE =
-  "Hi there! I'm your Rise2gether career coach — here to help with anything about the program or your career journey. What's on your mind today?"
+  "Hi. I'm your Rise2gether career coach, here to help with anything about the program or your career journey. What's on your mind today?"
 
 const SUGGESTED_PROMPTS = [
   'What is Rise2gether?',
@@ -35,6 +36,127 @@ const SUGGESTED_PROMPTS = [
   'Tips for transitioning roles',
   'How to resolve conflicts at work',
 ]
+
+interface MessageBubbleProps {
+  message: Message
+  index: number
+  feedbackStatus: 'sending' | 'sent' | 'error' | undefined
+  userQuery: string
+  onExpand: (index: number) => void
+  onFeedback: (
+    requestId: string,
+    rating: 'thumbs_up' | 'thumbs_down',
+    query: string,
+    responsePreview: string
+  ) => void
+}
+
+const MessageBubble = memo(function MessageBubble({
+  message,
+  index,
+  feedbackStatus,
+  userQuery,
+  onExpand,
+  onFeedback,
+}: MessageBubbleProps) {
+  return (
+    <div className={`message ${message.role}`}>
+      <div className="message-avatar" aria-hidden>
+        {message.role === 'user' ? (
+          <User size={20} strokeWidth={2} />
+        ) : (
+          <Image
+            src="/rise2gether-r2.png"
+            alt=""
+            width={42}
+            height={42}
+            className="message-avatar-img"
+          />
+        )}
+      </div>
+      <div className="message-content">
+        {message.role === 'assistant' ? (
+          <>
+            <ReactMarkdown
+              remarkPlugins={[remarkGfm]}
+              components={{
+                a: ({ node, ...props }) => (
+                  <a {...props} target="_blank" rel="noopener noreferrer" />
+                ),
+              }}
+            >
+              {message.summary && !message.expanded
+                ? message.summary
+                : message.content}
+            </ReactMarkdown>
+            {message.summary && !message.expanded && (
+              <button
+                type="button"
+                className="more-details-btn"
+                onClick={() => onExpand(index)}
+              >
+                More details
+                <ChevronDown size={16} strokeWidth={2} aria-hidden />
+              </button>
+            )}
+            {message.requestId && message.content && (
+              <div className="feedback-row">
+                {feedbackStatus === 'sent' ? (
+                  <span className="feedback-thanks">
+                    <Check size={14} strokeWidth={2.4} aria-hidden />
+                    Thanks for letting me know
+                  </span>
+                ) : feedbackStatus === 'error' ? (
+                  <span className="feedback-error">
+                    Couldn't save feedback. Try again in a moment.
+                  </span>
+                ) : (
+                  <>
+                    <span className="feedback-label">Was this helpful?</span>
+                    <button
+                      type="button"
+                      className="feedback-btn"
+                      disabled={feedbackStatus === 'sending'}
+                      aria-label="Thumbs up"
+                      onClick={() =>
+                        onFeedback(
+                          message.requestId!,
+                          'thumbs_up',
+                          userQuery,
+                          message.content
+                        )
+                      }
+                    >
+                      <ThumbsUp size={14} strokeWidth={2} aria-hidden />
+                    </button>
+                    <button
+                      type="button"
+                      className="feedback-btn"
+                      disabled={feedbackStatus === 'sending'}
+                      aria-label="Thumbs down"
+                      onClick={() =>
+                        onFeedback(
+                          message.requestId!,
+                          'thumbs_down',
+                          userQuery,
+                          message.content
+                        )
+                      }
+                    >
+                      <ThumbsDown size={14} strokeWidth={2} aria-hidden />
+                    </button>
+                  </>
+                )}
+              </div>
+            )}
+          </>
+        ) : (
+          message.content
+        )}
+      </div>
+    </div>
+  )
+})
 
 export default function ChatInterface() {
   const [messages, setMessages] = useState<Message[]>([
@@ -46,42 +168,61 @@ export default function ChatInterface() {
     Record<string, 'sending' | 'sent' | 'error'>
   >({})
   const messagesEndRef = useRef<HTMLDivElement>(null)
+  const messagesContainerRef = useRef<HTMLDivElement>(null)
+  const stuckToBottomRef = useRef(true)
   const showPrompts = messages.length === 1 && !isLoading
 
-  const submitFeedback = async (
-    requestId: string,
-    rating: 'thumbs_up' | 'thumbs_down',
-    query: string,
-    responsePreview: string
-  ) => {
-    if (feedbackByRequestId[requestId]) return
-    setFeedbackByRequestId((prev) => ({ ...prev, [requestId]: 'sending' }))
-    try {
-      const res = await fetch('/api/feedback', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          requestId,
-          rating,
-          query,
-          responsePreview: responsePreview.slice(0, 200),
-        }),
+  const submitFeedback = useCallback(
+    async (
+      requestId: string,
+      rating: 'thumbs_up' | 'thumbs_down',
+      query: string,
+      responsePreview: string
+    ) => {
+      let shouldProceed = true
+      setFeedbackByRequestId((prev) => {
+        if (prev[requestId]) {
+          shouldProceed = false
+          return prev
+        }
+        return { ...prev, [requestId]: 'sending' }
       })
-      if (!res.ok) throw new Error(`feedback failed: ${res.status}`)
-      setFeedbackByRequestId((prev) => ({ ...prev, [requestId]: 'sent' }))
-    } catch (err) {
-      console.error('feedback error', err)
-      setFeedbackByRequestId((prev) => ({ ...prev, [requestId]: 'error' }))
-    }
-  }
+      if (!shouldProceed) return
+      try {
+        const res = await fetch('/api/feedback', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            requestId,
+            rating,
+            query,
+            responsePreview: responsePreview.slice(0, 200),
+          }),
+        })
+        if (!res.ok) throw new Error(`feedback failed: ${res.status}`)
+        setFeedbackByRequestId((prev) => ({ ...prev, [requestId]: 'sent' }))
+      } catch (err) {
+        console.error('feedback error', err)
+        setFeedbackByRequestId((prev) => ({ ...prev, [requestId]: 'error' }))
+      }
+    },
+    []
+  )
 
-  const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' })
-  }
+  const scrollToBottom = useCallback(() => {
+    messagesEndRef.current?.scrollIntoView({ behavior: 'auto' })
+  }, [])
+
+  const handleMessagesScroll = useCallback(() => {
+    const c = messagesContainerRef.current
+    if (!c) return
+    stuckToBottomRef.current =
+      c.scrollHeight - c.scrollTop - c.clientHeight < 80
+  }, [])
 
   useEffect(() => {
-    scrollToBottom()
-  }, [messages])
+    if (stuckToBottomRef.current) scrollToBottom()
+  }, [messages, scrollToBottom])
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -187,7 +328,7 @@ export default function ChatInterface() {
             {
               role: 'assistant',
               content:
-                "Something went wrong on my side — could you try again in a moment? I'm here whenever you're ready.",
+                "Try sending that again in a moment. Something went wrong on my side, but I'm here whenever you're ready.",
             },
           ]
         }
@@ -196,7 +337,7 @@ export default function ChatInterface() {
           {
             role: 'assistant',
             content:
-              "Something went wrong on my side — could you try again in a moment? I'm here whenever you're ready.",
+              "Try sending that again in a moment. Something went wrong on my side, but I'm here whenever you're ready.",
           },
         ]
       })
@@ -207,7 +348,7 @@ export default function ChatInterface() {
     setInput(text)
   }
 
-  const expandMessage = (index: number) => {
+  const expandMessage = useCallback((index: number) => {
     setMessages((prev) =>
       prev.map((msg, i) =>
         i === index && msg.role === 'assistant' && msg.summary
@@ -215,128 +356,49 @@ export default function ChatInterface() {
           : msg
       )
     )
-  }
+  }, [])
 
   return (
     <div className="chat-container">
       <div className="chat-header">
         <div className="header-icon-wrap">
-          <Sparkles size={22} strokeWidth={2} className="header-sparkles" />
+          <Image
+            src="/rise2gether-logo.png"
+            alt="Rise2gether"
+            width={44}
+            height={44}
+            priority
+            className="header-logo"
+          />
         </div>
         <h1>Rise2gether AI Career Coach</h1>
-        <p>Your friendly career development partner</p>
+        <PawPrints />
       </div>
 
-      <div className="messages-container">
-        {messages.map((message, index) => (
-          <div key={index} className={`message ${message.role}`}>
-            <div className="message-avatar" aria-hidden>
-              {message.role === 'user' ? (
-                <User size={20} strokeWidth={2} />
-              ) : (
-                <Bot size={20} strokeWidth={2} />
-              )}
-            </div>
-            <div className="message-content">
-              {message.role === 'assistant' ? (
-                <>
-                  <ReactMarkdown
-                    remarkPlugins={[remarkGfm]}
-                    components={{
-                      a: ({ node, ...props }) => (
-                        <a {...props} target="_blank" rel="noopener noreferrer" />
-                      ),
-                    }}
-                  >
-                    {message.summary && !message.expanded
-                      ? message.summary
-                      : message.content}
-                  </ReactMarkdown>
-                  {message.summary && !message.expanded && (
-                    <button
-                      type="button"
-                      className="more-details-btn"
-                      onClick={() => expandMessage(index)}
-                    >
-                      More details
-                      <ChevronDown size={16} strokeWidth={2} aria-hidden />
-                    </button>
-                  )}
-                  {message.requestId &&
-                    message.content &&
-                    (() => {
-                      const status = feedbackByRequestId[message.requestId]
-                      const priorUser = messages[index - 1]
-                      const userQuery =
-                        priorUser?.role === 'user' ? priorUser.content : ''
-                      return (
-                        <div className="feedback-row">
-                          {status === 'sent' ? (
-                            <span className="feedback-thanks">
-                              <Check size={14} strokeWidth={2.4} aria-hidden />
-                              Thanks for letting me know
-                            </span>
-                          ) : status === 'error' ? (
-                            <span className="feedback-error">
-                              Couldn't save feedback — try again later
-                            </span>
-                          ) : (
-                            <>
-                              <span className="feedback-label">
-                                Was this helpful?
-                              </span>
-                              <button
-                                type="button"
-                                className="feedback-btn"
-                                disabled={status === 'sending'}
-                                aria-label="Thumbs up"
-                                onClick={() =>
-                                  submitFeedback(
-                                    message.requestId!,
-                                    'thumbs_up',
-                                    userQuery,
-                                    message.content
-                                  )
-                                }
-                              >
-                                <ThumbsUp
-                                  size={14}
-                                  strokeWidth={2}
-                                  aria-hidden
-                                />
-                              </button>
-                              <button
-                                type="button"
-                                className="feedback-btn"
-                                disabled={status === 'sending'}
-                                aria-label="Thumbs down"
-                                onClick={() =>
-                                  submitFeedback(
-                                    message.requestId!,
-                                    'thumbs_down',
-                                    userQuery,
-                                    message.content
-                                  )
-                                }
-                              >
-                                <ThumbsDown
-                                  size={14}
-                                  strokeWidth={2}
-                                  aria-hidden
-                                />
-                              </button>
-                            </>
-                          )}
-                        </div>
-                      )
-                    })()}
-                </>
-              ) : (
-                message.content
-              )}
-            </div>
-          </div>
-        ))}
+      <div
+        className="messages-container"
+        ref={messagesContainerRef}
+        onScroll={handleMessagesScroll}
+      >
+        {messages.map((message, index) => {
+          const feedbackStatus = message.requestId
+            ? feedbackByRequestId[message.requestId]
+            : undefined
+          const priorUser = messages[index - 1]
+          const userQuery =
+            priorUser?.role === 'user' ? priorUser.content : ''
+          return (
+            <MessageBubble
+              key={index}
+              message={message}
+              index={index}
+              feedbackStatus={feedbackStatus}
+              userQuery={userQuery}
+              onExpand={expandMessage}
+              onFeedback={submitFeedback}
+            />
+          )
+        })}
         {showPrompts && (
           <div className="welcome-block">
             <p>Try asking something like:</p>
@@ -357,14 +419,23 @@ export default function ChatInterface() {
         {isLoading && (
           <div className="message assistant">
             <div className="message-avatar" aria-hidden>
-              <Bot size={20} strokeWidth={2} />
+              <Image
+                src="/rise2gether-r2.png"
+                alt=""
+                width={42}
+                height={42}
+                className="message-avatar-img"
+              />
             </div>
             <div className="message-content">
               <div className="loading">
-                <div className="loading-dot" aria-hidden />
-                <div className="loading-dot" aria-hidden />
-                <div className="loading-dot" aria-hidden />
-                <span className="loading-text">Thinking...</span>
+                <Flame
+                  size={20}
+                  strokeWidth={2}
+                  className="thinking-flame"
+                  aria-hidden
+                />
+                <span className="loading-text">Thinking</span>
               </div>
             </div>
           </div>
@@ -384,7 +455,7 @@ export default function ChatInterface() {
                   handleSubmit(e)
                 }
               }}
-              placeholder="Ask anything about your career or Rise2gether..."
+              placeholder="Ask anything about your career or Rise2gether"
               rows={1}
               disabled={isLoading}
               aria-label="Message"

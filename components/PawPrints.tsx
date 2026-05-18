@@ -1,26 +1,8 @@
 'use client'
 
 import { PAW_PRINT_TYPES, PawPrint, PawPrintType } from '@/lib/paw-prints'
-import { useCallback, useEffect, useState } from 'react'
-
-/** Simple paw SVG (cat-style) */
-function PawIcon({ className }: { className?: string }) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      aria-hidden
-    >
-      <ellipse cx="12" cy="16" rx="5" ry="4" />
-      <circle cx="8" cy="11" r="2.5" />
-      <circle cx="12" cy="8" r="2.5" />
-      <circle cx="16" cy="11" r="2.5" />
-      <circle cx="10" cy="7" r="1.8" />
-      <circle cx="14" cy="7" r="1.8" />
-    </svg>
-  )
-}
+import { PawPrint as PawPrintIcon, X } from 'lucide-react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 
 const TYPE_LABELS: Record<PawPrintType, string> = {
   reflection: 'Reflection',
@@ -40,6 +22,41 @@ export default function PawPrints() {
     content: '',
     nickname: '',
   })
+  const closeButtonRef = useRef<HTMLButtonElement>(null)
+  const modalRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    if (!open) return
+    const previouslyFocused = document.activeElement as HTMLElement | null
+    closeButtonRef.current?.focus()
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setOpen(false)
+        return
+      }
+      if (e.key === 'Tab' && modalRef.current) {
+        const focusables = modalRef.current.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )
+        const list = Array.from(focusables)
+        if (list.length === 0) return
+        const first = list[0]
+        const last = list[list.length - 1]
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault()
+          last.focus()
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault()
+          first.focus()
+        }
+      }
+    }
+    document.addEventListener('keydown', handleKeyDown)
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown)
+      previouslyFocused?.focus?.()
+    }
+  }, [open])
 
   const fetchList = useCallback(async () => {
     setLoading(true)
@@ -91,19 +108,14 @@ export default function PawPrints() {
 
   return (
     <>
-      {/* 透明浮动箭头：引导用户点击猫爪，始终显示 */}
-      <div className="paw-arrow-hint" aria-hidden>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M5 12h14M12 5l7 7-7 7" />
-        </svg>
-      </div>
       <button
         type="button"
         className="paw-float-btn"
         onClick={() => setOpen(true)}
         aria-label="Leave a paw print"
+        title="Leave a paw print"
       >
-        <PawIcon />
+        <PawPrintIcon size={20} strokeWidth={2} aria-hidden />
       </button>
 
       {open && (
@@ -113,6 +125,7 @@ export default function PawPrints() {
           role="presentation"
         >
           <div
+            ref={modalRef}
             className="paw-modal"
             onClick={(e) => e.stopPropagation()}
             role="dialog"
@@ -121,16 +134,17 @@ export default function PawPrints() {
           >
             <div className="paw-modal-header">
               <h2 id="paw-modal-title" className="paw-modal-title">
-                <PawIcon className="paw-title-icon" />
+                <PawPrintIcon size={22} strokeWidth={2} className="paw-title-icon" aria-hidden />
                 Leave a paw print
               </h2>
               <button
+                ref={closeButtonRef}
                 type="button"
                 className="paw-modal-close"
                 onClick={() => setOpen(false)}
                 aria-label="Close"
               >
-                ×
+                <X size={18} strokeWidth={2} aria-hidden />
               </button>
             </div>
 
@@ -153,52 +167,54 @@ export default function PawPrints() {
 
             {tab === 'write' ? (
               <form onSubmit={handleSubmit} className="paw-form">
-                <label className="paw-label">
-                  Type
-                  <select
-                    value={form.type}
-                    onChange={(e) =>
-                      setForm((f) => ({
-                        ...f,
-                        type: e.target.value as PawPrintType,
-                      }))
-                    }
-                    className="paw-select"
-                  >
-                    {PAW_PRINT_TYPES.map((t) => (
-                      <option key={t} value={t}>
-                        {TYPE_LABELS[t]}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                <label className="paw-label">
-                  Content
-                  <textarea
-                    value={form.content}
-                    onChange={(e) =>
-                      setForm((f) => ({ ...f, content: e.target.value }))
-                    }
-                    placeholder="Share a reflection, question, or a topic you’d like to see in R2G…"
-                    className="paw-textarea"
-                    rows={4}
-                    maxLength={2000}
-                  />
-                  <span className="paw-char-count">{form.content.length}/2000</span>
-                </label>
-                <label className="paw-label">
-                  Nickname (optional)
-                  <input
-                    type="text"
-                    value={form.nickname}
-                    onChange={(e) =>
-                      setForm((f) => ({ ...f, nickname: e.target.value }))
-                    }
-                    placeholder="Leave blank to show “A little paw”"
-                    className="paw-input"
-                    maxLength={32}
-                  />
-                </label>
+                <div className="paw-form-fields">
+                  <label className="paw-label">
+                    Type
+                    <select
+                      value={form.type}
+                      onChange={(e) =>
+                        setForm((f) => ({
+                          ...f,
+                          type: e.target.value as PawPrintType,
+                        }))
+                      }
+                      className="paw-select"
+                    >
+                      {PAW_PRINT_TYPES.map((t) => (
+                        <option key={t} value={t}>
+                          {TYPE_LABELS[t]}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                  <label className="paw-label">
+                    Content
+                    <textarea
+                      value={form.content}
+                      onChange={(e) =>
+                        setForm((f) => ({ ...f, content: e.target.value }))
+                      }
+                      placeholder="Share a reflection, question, or a topic you’d like to see in R2G…"
+                      className="paw-textarea"
+                      rows={4}
+                      maxLength={2000}
+                    />
+                    <span className="paw-char-count">{form.content.length}/2000</span>
+                  </label>
+                  <label className="paw-label">
+                    Nickname (optional)
+                    <input
+                      type="text"
+                      value={form.nickname}
+                      onChange={(e) =>
+                        setForm((f) => ({ ...f, nickname: e.target.value }))
+                      }
+                      placeholder="Leave blank to show “A little paw”"
+                      className="paw-input"
+                      maxLength={32}
+                    />
+                  </label>
+                </div>
                 {error && <p className="paw-error">{error}</p>}
                 <button
                   type="submit"
