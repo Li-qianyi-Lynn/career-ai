@@ -167,52 +167,54 @@ export default function PawPrints() {
 
             {tab === 'write' ? (
               <form onSubmit={handleSubmit} className="paw-form">
-                <label className="paw-label">
-                  Type
-                  <select
-                    value={form.type}
-                    onChange={(e) =>
-                      setForm((f) => ({
-                        ...f,
-                        type: e.target.value as PawPrintType,
-                      }))
-                    }
-                    className="paw-select"
-                  >
-                    {PAW_PRINT_TYPES.map((t) => (
-                      <option key={t} value={t}>
-                        {TYPE_LABELS[t]}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                <label className="paw-label">
-                  Content
-                  <textarea
-                    value={form.content}
-                    onChange={(e) =>
-                      setForm((f) => ({ ...f, content: e.target.value }))
-                    }
-                    placeholder="Share a reflection, question, or a topic you’d like to see in R2G…"
-                    className="paw-textarea"
-                    rows={4}
-                    maxLength={2000}
-                  />
-                  <span className="paw-char-count">{form.content.length}/2000</span>
-                </label>
-                <label className="paw-label">
-                  Nickname (optional)
-                  <input
-                    type="text"
-                    value={form.nickname}
-                    onChange={(e) =>
-                      setForm((f) => ({ ...f, nickname: e.target.value }))
-                    }
-                    placeholder="Leave blank to show “A little paw”"
-                    className="paw-input"
-                    maxLength={32}
-                  />
-                </label>
+                <div className="paw-form-fields">
+                  <label className="paw-label">
+                    Type
+                    <select
+                      value={form.type}
+                      onChange={(e) =>
+                        setForm((f) => ({
+                          ...f,
+                          type: e.target.value as PawPrintType,
+                        }))
+                      }
+                      className="paw-select"
+                    >
+                      {PAW_PRINT_TYPES.map((t) => (
+                        <option key={t} value={t}>
+                          {TYPE_LABELS[t]}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                  <label className="paw-label">
+                    Content
+                    <textarea
+                      value={form.content}
+                      onChange={(e) =>
+                        setForm((f) => ({ ...f, content: e.target.value }))
+                      }
+                      placeholder="Share a reflection, question, or a topic you’d like to see in R2G…"
+                      className="paw-textarea"
+                      rows={4}
+                      maxLength={2000}
+                    />
+                    <span className="paw-char-count">{form.content.length}/2000</span>
+                  </label>
+                  <label className="paw-label">
+                    Nickname (optional)
+                    <input
+                      type="text"
+                      value={form.nickname}
+                      onChange={(e) =>
+                        setForm((f) => ({ ...f, nickname: e.target.value }))
+                      }
+                      placeholder="Leave blank to show “A little paw”"
+                      className="paw-input"
+                      maxLength={32}
+                    />
+                  </label>
+                </div>
                 {error && <p className="paw-error">{error}</p>}
                 <button
                   type="submit"
