@@ -1,27 +1,8 @@
 'use client'
 
 import { PAW_PRINT_TYPES, PawPrint, PawPrintType } from '@/lib/paw-prints'
-import { X } from 'lucide-react'
+import { PawPrint as PawPrintIcon, X } from 'lucide-react'
 import { useCallback, useEffect, useRef, useState } from 'react'
-
-/** Simple paw SVG (cat-style) */
-function PawIcon({ className }: { className?: string }) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 24 24"
-      fill="currentColor"
-      aria-hidden
-    >
-      <ellipse cx="12" cy="16" rx="5" ry="4" />
-      <circle cx="8" cy="11" r="2.5" />
-      <circle cx="12" cy="8" r="2.5" />
-      <circle cx="16" cy="11" r="2.5" />
-      <circle cx="10" cy="7" r="1.8" />
-      <circle cx="14" cy="7" r="1.8" />
-    </svg>
-  )
-}
 
 const TYPE_LABELS: Record<PawPrintType, string> = {
   reflection: 'Reflection',
@@ -127,19 +108,14 @@ export default function PawPrints() {
 
   return (
     <>
-      {/* 透明浮动箭头：引导用户点击猫爪，始终显示 */}
-      <div className="paw-arrow-hint" aria-hidden>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M5 12h14M12 5l7 7-7 7" />
-        </svg>
-      </div>
       <button
         type="button"
         className="paw-float-btn"
         onClick={() => setOpen(true)}
         aria-label="Leave a paw print"
+        title="Leave a paw print"
       >
-        <PawIcon />
+        <PawPrintIcon size={20} strokeWidth={2} aria-hidden />
       </button>
 
       {open && (
@@ -158,7 +134,7 @@ export default function PawPrints() {
           >
             <div className="paw-modal-header">
               <h2 id="paw-modal-title" className="paw-modal-title">
-                <PawIcon className="paw-title-icon" />
+                <PawPrintIcon size={22} strokeWidth={2} className="paw-title-icon" aria-hidden />
                 Leave a paw print
               </h2>
               <button

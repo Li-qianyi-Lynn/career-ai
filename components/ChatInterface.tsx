@@ -13,6 +13,7 @@ import Image from 'next/image'
 import { memo, useCallback, useEffect, useRef, useState } from 'react'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
+import PawPrints from './PawPrints'
 
 const DETAILS_DELIMITER = '\n---DETAILS---\n'
 
@@ -365,6 +366,7 @@ export default function ChatInterface() {
           />
         </div>
         <h1>Rise2gether AI Career Coach</h1>
+        <PawPrints />
       </div>
 
       <div

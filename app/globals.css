@@ -595,61 +595,40 @@ a {
 }
 
 /* ========== Paw Prints ========== */
-/* 透明浮动箭头：指向猫爪按钮，始终显示 */
+/* Arrow hint deprecated; trigger now lives in the chat header. */
 .paw-arrow-hint {
-  position: fixed;
-  bottom: 42px;
-  right: 92px;
-  z-index: 38;
-  width: 28px;
-  height: 28px;
-  color: var(--r2-primary);
-  opacity: 0.35;
-  pointer-events: none;
-  animation: paw-arrow-float 2s ease-in-out infinite;
-}
-.paw-arrow-hint svg {
-  width: 100%;
-  height: 100%;
-}
-@keyframes paw-arrow-float {
-  0%, 100% { transform: translateX(0); opacity: 0.35; }
-  50% { transform: translateX(6px); opacity: 0.5; }
+  display: none;
 }
 
 .paw-float-btn {
-  position: fixed;
-  bottom: 28px;
-  right: 28px;
-  width: 52px;
-  height: 52px;
+  position: absolute;
+  top: 50%;
+  right: 16px;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   background: var(--r2-primary);
-  color: var(--r2-bg-card);
+  color: oklch(0.985 0.006 85);
   border: none;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 20px var(--r2-shadow-hover);
+  box-shadow: 0 2px 10px oklch(0.380 0.055 148 / 0.25);
   transition: transform 0.2s var(--ease-standard), background 0.2s var(--ease-standard), box-shadow 0.2s var(--ease-standard);
-  z-index: 40;
+  z-index: 5;
 }
 
 .paw-float-btn:hover {
   background: var(--r2-primary-hover);
-  transform: scale(1.06);
-  box-shadow: 0 6px 24px oklch(0.380 0.055 148 / 0.20);
+  transform: translateY(-50%) scale(1.08);
+  box-shadow: 0 4px 16px oklch(0.380 0.055 148 / 0.32);
 }
 
 .paw-float-btn:focus-visible {
   outline: none;
   box-shadow: 0 0 0 3px oklch(0.380 0.055 148 / 0.35);
-}
-
-.paw-float-btn svg {
-  width: 26px;
-  height: 26px;
 }
 
 .paw-modal-backdrop {
@@ -697,7 +676,7 @@ a {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 20px 24px 12px;
+  padding: 14px 20px 10px;
   border-bottom: 1px solid var(--r2-border);
 }
 
@@ -763,10 +742,10 @@ a {
 }
 
 .paw-form {
-  padding: 24px;
+  padding: 16px 20px 20px;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 12px;
 }
 
 .paw-label {
@@ -800,7 +779,7 @@ a {
 
 .paw-textarea {
   resize: vertical;
-  min-height: 100px;
+  min-height: 72px;
 }
 
 .paw-char-count {
@@ -1013,23 +992,10 @@ a {
     justify-content: center;
   }
 
-  /* Paw Prints 手机端 */
-  .paw-arrow-hint {
-    display: none;
-  }
-
   .paw-float-btn {
-    bottom: max(20px, var(--safe-area-bottom));
-    right: max(20px, env(safe-area-inset-right, 0px));
-    width: 48px;
-    height: 48px;
-    min-width: 48px;
-    min-height: 48px;
-  }
-
-  .paw-float-btn svg {
-    width: 24px;
-    height: 24px;
+    right: 10px;
+    width: 36px;
+    height: 36px;
   }
 
   .paw-modal-backdrop {
@@ -1080,8 +1046,8 @@ a {
   }
 
   .paw-form {
-    padding: 16px;
-    gap: 14px;
+    padding: 12px 16px 16px;
+    gap: 10px;
   }
 
   .paw-label {
