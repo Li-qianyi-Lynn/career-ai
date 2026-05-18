@@ -164,16 +164,13 @@ a {
 }
 
 .message.assistant .message-avatar {
-  background: oklch(0.870 0.040 145); /* sage matching the R2 logo's source bg */
-  color: var(--r2-primary);
-  border: 1px solid var(--r2-border);
   overflow: hidden;
 }
 
 .message-avatar-img {
-  width: 80%;
-  height: 80%;
-  object-fit: contain;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .message-content {
