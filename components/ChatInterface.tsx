@@ -1,9 +1,9 @@
 'use client'
 
 import {
-  Bot,
   ChevronDown,
   Check,
+  Flame,
   Send,
   ThumbsDown,
   ThumbsUp,
@@ -65,7 +65,13 @@ const MessageBubble = memo(function MessageBubble({
         {message.role === 'user' ? (
           <User size={20} strokeWidth={2} />
         ) : (
-          <Bot size={20} strokeWidth={2} />
+          <Image
+            src="/rise2gether-r2.png"
+            alt=""
+            width={42}
+            height={42}
+            className="message-avatar-img"
+          />
         )}
       </div>
       <div className="message-content">
@@ -413,13 +419,22 @@ export default function ChatInterface() {
         {isLoading && (
           <div className="message assistant">
             <div className="message-avatar" aria-hidden>
-              <Bot size={20} strokeWidth={2} />
+              <Image
+                src="/rise2gether-r2.png"
+                alt=""
+                width={42}
+                height={42}
+                className="message-avatar-img"
+              />
             </div>
             <div className="message-content">
               <div className="loading">
-                <div className="loading-dot" aria-hidden />
-                <div className="loading-dot" aria-hidden />
-                <div className="loading-dot" aria-hidden />
+                <Flame
+                  size={20}
+                  strokeWidth={2}
+                  className="thinking-flame"
+                  aria-hidden
+                />
                 <span className="loading-text">Thinking</span>
               </div>
             </div>
