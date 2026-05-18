@@ -33,6 +33,13 @@
     oklch(0.900 0.030 145) 100%
   );
 
+  /* Motion: ease-out-quart for entrances/transitions, ease-out-expo for larger movement. */
+  --ease-standard: cubic-bezier(0.215, 0.61, 0.355, 1);
+  --ease-decel: cubic-bezier(0.19, 1, 0.22, 1);
+  --dur-fast: 150ms;
+  --dur-base: 200ms;
+  --dur-slow: 280ms;
+
   --safe-area-bottom: env(safe-area-inset-bottom, 0px);
   --safe-area-top: env(safe-area-inset-top, 0px);
 }
@@ -95,7 +102,7 @@ a {
   max-height: 800px;
   overflow: hidden;
   border: 1px solid var(--r2-border);
-  transition: box-shadow 0.2s ease;
+  transition: box-shadow 0.2s var(--ease-standard);
 }
 
 .chat-container:focus-within {
@@ -137,7 +144,7 @@ a {
 .message {
   display: flex;
   gap: 12px;
-  animation: fadeIn 0.3s ease-in;
+  animation: fadeIn 0.3s var(--ease-standard);
 }
 
 @keyframes fadeIn {
@@ -164,7 +171,7 @@ a {
   justify-content: center;
   font-weight: 600;
   flex-shrink: 0;
-  transition: transform 0.2s ease;
+  transition: transform 0.2s var(--ease-standard);
 }
 
 .message.user .message-avatar {
@@ -310,7 +317,7 @@ a {
   border: 1px solid var(--r2-border-strong);
   border-radius: 10px;
   cursor: pointer;
-  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  transition: background 0.2s var(--ease-standard), border-color 0.2s var(--ease-standard), color 0.2s var(--ease-standard);
 }
 
 .message.assistant .message-content .more-details-btn:hover {
@@ -350,7 +357,7 @@ a {
   border-radius: 8px;
   color: var(--r2-text-muted);
   cursor: pointer;
-  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+  transition: background 0.18s var(--ease-standard), color 0.18s var(--ease-standard), border-color 0.18s var(--ease-standard);
 }
 
 .message.assistant .message-content .feedback-btn:hover {
@@ -414,7 +421,7 @@ a {
   font-family: inherit;
   resize: none;
   outline: none;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: border-color 0.2s var(--ease-standard), box-shadow 0.2s var(--ease-standard);
   min-height: 52px;
   max-height: 140px;
   background: var(--r2-bg-card);
@@ -446,7 +453,7 @@ a {
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  transition: transform 0.2s var(--ease-standard), box-shadow 0.2s var(--ease-standard), background 0.2s var(--ease-standard);
   min-width: 88px;
   flex-shrink: 0;
 }
@@ -571,7 +578,7 @@ a {
   font-size: 0.875rem;
   color: var(--r2-text-muted);
   cursor: pointer;
-  transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+  transition: background 0.2s var(--ease-standard), border-color 0.2s var(--ease-standard), transform 0.15s var(--ease-standard);
 }
 
 .prompt-chip:hover {
@@ -641,7 +648,7 @@ a {
   align-items: center;
   justify-content: center;
   box-shadow: 0 4px 20px var(--r2-shadow-hover);
-  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.2s var(--ease-standard), background 0.2s var(--ease-standard), box-shadow 0.2s var(--ease-standard);
   z-index: 40;
 }
 
@@ -670,7 +677,7 @@ a {
   justify-content: center;
   z-index: 50;
   padding: 24px;
-  animation: paw-fadeIn 0.2s ease;
+  animation: paw-fadeIn 0.2s var(--ease-standard);
 }
 
 @keyframes paw-fadeIn {
@@ -688,7 +695,7 @@ a {
   max-height: 85vh;
   display: flex;
   flex-direction: column;
-  animation: paw-slideUp 0.25s ease;
+  animation: paw-slideUp 0.25s var(--ease-decel);
 }
 
 @keyframes paw-slideUp {
@@ -735,7 +742,7 @@ a {
   color: var(--r2-text-muted);
   cursor: pointer;
   border-radius: 8px;
-  transition: color 0.2s, background 0.2s;
+  transition: color 0.2s var(--ease-standard), background 0.2s var(--ease-standard);
 }
 
 .paw-modal-close:hover {
@@ -759,7 +766,7 @@ a {
   color: var(--r2-text-muted);
   cursor: pointer;
   border-radius: 12px 12px 0 0;
-  transition: color 0.2s, background 0.2s;
+  transition: color 0.2s var(--ease-standard), background 0.2s var(--ease-standard);
 }
 
 .paw-tab:hover {
@@ -797,7 +804,7 @@ a {
   font-family: inherit;
   color: var(--r2-text);
   background: var(--r2-bg);
-  transition: border-color 0.2s;
+  transition: border-color 0.2s var(--ease-standard);
 }
 
 .paw-select:focus,
@@ -833,7 +840,7 @@ a {
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.2s, transform 0.15s;
+  transition: background 0.2s var(--ease-standard), transform 0.15s var(--ease-standard);
 }
 
 .paw-submit:hover:not(:disabled) {
