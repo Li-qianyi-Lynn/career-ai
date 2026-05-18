@@ -358,14 +358,13 @@ export default function ChatInterface() {
           <Image
             src="/rise2gether-logo.png"
             alt="Rise2gether"
-            width={56}
-            height={56}
+            width={44}
+            height={44}
             priority
             className="header-logo"
           />
         </div>
         <h1>Rise2gether AI Career Coach</h1>
-        <p>Your friendly career development partner</p>
       </div>
 
       <div
