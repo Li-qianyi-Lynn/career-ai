@@ -70,5 +70,41 @@
     "category": "off_topic",
     "query": "How do I fix a leaky faucet?",
     "expected_files": []
+  },
+  {
+    "id": "Q13",
+    "category": "paraphrase",
+    "query": "why the ability to handle cross function communication is important",
+    "expected_files": ["executive-presence.md", "networking.md"]
+  },
+  {
+    "id": "Q14",
+    "category": "edge_case",
+    "query": "how to land my first job in us?",
+    "expected_files": ["networking.md"]
+  },
+  {
+    "id": "Q15",
+    "category": "factual_direct",
+    "query": "How should I handle disagreements with my team?",
+    "expected_files": ["resolve-conflicts.md"]
+  },
+  {
+    "id": "Q16",
+    "category": "paraphrase",
+    "query": "My boss is being difficult and I don't know how to push back",
+    "expected_files": ["resolve-conflicts.md", "self-advocacy.md"]
+  },
+  {
+    "id": "Q17",
+    "category": "factual_direct",
+    "query": "How do I develop leadership skills outside my day job?",
+    "expected_files": ["team-building.md"]
+  },
+  {
+    "id": "Q18",
+    "category": "paraphrase",
+    "query": "I keep saying sorry for everything and it's holding me back",
+    "expected_files": ["team-building.md", "executive-presence.md"]
   }
 ]

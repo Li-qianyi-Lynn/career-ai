@@ -36,7 +36,7 @@ export async function POST(request: NextRequest) {
 
     if (openaiKey && hasEmbeddings) {
       const openai = new OpenAI({ apiKey: openaiKey })
-      const chunks = await retrieve(message, { openai, topK: 6 })
+      const chunks = await retrieve(message, { openai, topK: 6, anthropic })
       if (chunks.length > 0) {
         knowledgeBase = buildContextFromChunks(chunks)
         retrievedChunks = chunks.map((c) => ({

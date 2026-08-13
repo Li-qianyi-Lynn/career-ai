@@ -1,40 +1,41 @@
 {
-  "timestamp": "2026-05-14T19:32:07.379Z",
+  "timestamp": "2026-08-13T23:47:15.380Z",
+  "retrieval_mode": "hybrid_rrf",
   "aggregate": {
     "overall": {
-      "n": 12,
+      "n": 18,
       "hit_rate": 1,
-      "precision": 0.6833,
-      "recall": 0.95,
-      "mrr": 0.95,
+      "precision": 0.5313,
+      "recall": 0.8438,
+      "mrr": 0.8281,
       "off_topic_pass_rate": 1
     },
     "by_category": {
       "factual_direct": {
-        "n": 3,
+        "n": 5,
         "hit_rate": 1,
-        "precision": 0.6667,
-        "recall": 1,
-        "mrr": 1
+        "precision": 0.5,
+        "recall": 0.9,
+        "mrr": 0.9
       },
       "paraphrase": {
-        "n": 3,
+        "n": 6,
         "hit_rate": 1,
-        "precision": 0.7222,
-        "recall": 1,
-        "mrr": 0.8333
+        "precision": 0.5278,
+        "recall": 0.75,
+        "mrr": 0.625
       },
       "multi_source": {
         "n": 2,
         "hit_rate": 1,
-        "precision": 0.9166,
+        "precision": 0.8334,
         "recall": 0.75,
         "mrr": 1
       },
       "edge_case": {
-        "n": 2,
+        "n": 3,
         "hit_rate": 1,
-        "precision": 0.4167,
+        "precision": 0.3889,
         "recall": 1,
         "mrr": 1
       },
@@ -44,6 +45,7 @@
       }
     }
   },
+  "latency_p95_ms": 1558,
   "per_query": [
     {
       "id": "Q01",
@@ -55,40 +57,41 @@
       ],
       "retrieved": [
         {
-          "id": "rise2gether-info.md-99",
-          "file": "rise2gether-info.md",
-          "score": 0.8249
-        },
-        {
           "id": "rise2gether-info.md-100",
           "file": "rise2gether-info.md",
-          "score": 0.7986
+          "score": 0.0187
         },
         {
-          "id": "how-to-join.md-23",
-          "file": "how-to-join.md",
-          "score": 0.6366
+          "id": "rise2gether-info.md-99",
+          "file": "rise2gether-info.md",
+          "score": 0.0185
         },
         {
           "id": "rise2gether-info.md-101",
           "file": "rise2gether-info.md",
-          "score": 0.628
-        },
-        {
-          "id": "team-building.md-114",
-          "file": "team-building.md",
-          "score": 0.4965
+          "score": 0.0183
         },
         {
           "id": "working-mom.md-132",
           "file": "working-mom.md",
-          "score": 0.475
+          "score": 0.0176
+        },
+        {
+          "id": "team-building.md-114",
+          "file": "team-building.md",
+          "score": 0.0175
+        },
+        {
+          "id": "team-building.md-125",
+          "file": "team-building.md",
+          "score": 0.0171
         }
       ],
+      "latencyMs": 1558,
       "file_metrics": {
         "hit_rate": 1,
-        "precision": 0.6667,
-        "recall": 1,
+        "precision": 0.5,
+        "recall": 0.5,
         "mrr": 1
       }
     },
@@ -103,37 +106,38 @@
         {
           "id": "performance-review.md-95",
           "file": "performance-review.md",
-          "score": 0.4751
-        },
-        {
-          "id": "how-to-nego.md-35",
-          "file": "how-to-nego.md",
-          "score": 0.4552
-        },
-        {
-          "id": "performance-review.md-96",
-          "file": "performance-review.md",
-          "score": 0.4379
+          "score": 0.0189
         },
         {
           "id": "how-to-nego.md-31",
           "file": "how-to-nego.md",
-          "score": 0.4136
+          "score": 0.0178
         },
         {
-          "id": "executive-presence.md-21",
+          "id": "executive-presence.md-17",
           "file": "executive-presence.md",
-          "score": 0.3922
+          "score": 0.0162
+        },
+        {
+          "id": "how-to-nego.md-35",
+          "file": "how-to-nego.md",
+          "score": 0.0161
         },
         {
           "id": "performance-review.md-82",
           "file": "performance-review.md",
-          "score": 0.3823
+          "score": 0.0159
+        },
+        {
+          "id": "how-to-nego.md-34",
+          "file": "how-to-nego.md",
+          "score": 0.0156
         }
       ],
+      "latencyMs": 1070,
       "file_metrics": {
         "hit_rate": 1,
-        "precision": 0.5,
+        "precision": 0.3333,
         "recall": 1,
         "mrr": 1
       }
@@ -147,39 +151,40 @@
       ],
       "retrieved": [
         {
-          "id": "how-to-nego.md-31",
-          "file": "how-to-nego.md",
-          "score": 0.5107
-        },
-        {
-          "id": "how-to-nego.md-24",
-          "file": "how-to-nego.md",
-          "score": 0.4777
-        },
-        {
           "id": "how-to-nego.md-33",
           "file": "how-to-nego.md",
-          "score": 0.4471
+          "score": 0.0186
+        },
+        {
+          "id": "how-to-nego.md-31",
+          "file": "how-to-nego.md",
+          "score": 0.0182
         },
         {
           "id": "how-to-nego.md-43",
           "file": "how-to-nego.md",
-          "score": 0.4226
+          "score": 0.0182
+        },
+        {
+          "id": "how-to-nego.md-24",
+          "file": "how-to-nego.md",
+          "score": 0.018
         },
         {
           "id": "how-to-nego.md-26",
           "file": "how-to-nego.md",
-          "score": 0.4209
+          "score": 0.0175
         },
         {
-          "id": "performance-review.md-95",
-          "file": "performance-review.md",
-          "score": 0.4199
+          "id": "how-to-nego.md-25",
+          "file": "how-to-nego.md",
+          "score": 0.0174
         }
       ],
+      "latencyMs": 1428,
       "file_metrics": {
         "hit_rate": 1,
-        "precision": 0.8333,
+        "precision": 1,
         "recall": 1,
         "mrr": 1
       }
@@ -195,37 +200,38 @@
         {
           "id": "Overcoming-Imposter-Syndrome.md-0",
           "file": "Overcoming-Imposter-Syndrome.md",
-          "score": 0.5581
+          "score": 0.0188
         },
         {
           "id": "Overcoming-Imposter-Syndrome.md-10",
           "file": "Overcoming-Imposter-Syndrome.md",
-          "score": 0.4805
+          "score": 0.0185
         },
         {
           "id": "Overcoming-Imposter-Syndrome.md-1",
           "file": "Overcoming-Imposter-Syndrome.md",
-          "score": 0.4437
+          "score": 0.0183
         },
         {
           "id": "Overcoming-Imposter-Syndrome.md-8",
           "file": "Overcoming-Imposter-Syndrome.md",
-          "score": 0.4365
+          "score": 0.0179
         },
         {
           "id": "Overcoming-Imposter-Syndrome.md-2",
           "file": "Overcoming-Imposter-Syndrome.md",
-          "score": 0.4233
+          "score": 0.0178
         },
         {
-          "id": "self-advocacy.md-110",
-          "file": "self-advocacy.md",
-          "score": 0.4132
+          "id": "Overcoming-Imposter-Syndrome.md-3",
+          "file": "Overcoming-Imposter-Syndrome.md",
+          "score": 0.0173
         }
       ],
+      "latencyMs": 1018,
       "file_metrics": {
         "hit_rate": 1,
-        "precision": 0.8333,
+        "precision": 1,
         "recall": 1,
         "mrr": 1
       }
@@ -240,41 +246,42 @@
       ],
       "retrieved": [
         {
-          "id": "Overcoming-Imposter-Syndrome.md-9",
-          "file": "Overcoming-Imposter-Syndrome.md",
-          "score": 0.5345
-        },
-        {
-          "id": "introvert.md-56",
+          "id": "introvert.md-59",
           "file": "introvert.md",
-          "score": 0.3603
-        },
-        {
-          "id": "introvert.md-55",
-          "file": "introvert.md",
-          "score": 0.3562
+          "score": 0.0187
         },
         {
           "id": "networking.md-65",
           "file": "networking.md",
-          "score": 0.3412
-        },
-        {
-          "id": "introvert.md-59",
-          "file": "introvert.md",
-          "score": 0.3377
+          "score": 0.0185
         },
         {
           "id": "networking.md-76",
           "file": "networking.md",
-          "score": 0.3293
+          "score": 0.0183
+        },
+        {
+          "id": "introvert.md-55",
+          "file": "introvert.md",
+          "score": 0.0177
+        },
+        {
+          "id": "introvert.md-51",
+          "file": "introvert.md",
+          "score": 0.0174
+        },
+        {
+          "id": "Overcoming-Imposter-Syndrome.md-9",
+          "file": "Overcoming-Imposter-Syndrome.md",
+          "score": 0.0156
         }
       ],
+      "latencyMs": 1251,
       "file_metrics": {
         "hit_rate": 1,
         "precision": 0.8333,
         "recall": 1,
-        "mrr": 0.5
+        "mrr": 1
       }
     },
     {
@@ -287,41 +294,42 @@
       ],
       "retrieved": [
         {
-          "id": "executive-presence.md-21",
-          "file": "executive-presence.md",
-          "score": 0.5009
+          "id": "performance-review.md-93",
+          "file": "performance-review.md",
+          "score": 0.0183
         },
         {
-          "id": "performance-review.md-96",
+          "id": "performance-review.md-92",
           "file": "performance-review.md",
-          "score": 0.4982
+          "score": 0.0177
         },
         {
           "id": "self-advocacy.md-108",
           "file": "self-advocacy.md",
-          "score": 0.4967
+          "score": 0.0164
+        },
+        {
+          "id": "self-advocacy.md-107",
+          "file": "self-advocacy.md",
+          "score": 0.0163
         },
         {
           "id": "executive-presence.md-19",
           "file": "executive-presence.md",
-          "score": 0.4919
+          "score": 0.0159
         },
         {
-          "id": "introvert.md-56",
-          "file": "introvert.md",
-          "score": 0.4663
-        },
-        {
-          "id": "performance-review.md-82",
-          "file": "performance-review.md",
-          "score": 0.4583
+          "id": "executive-presence.md-21",
+          "file": "executive-presence.md",
+          "score": 0.0156
         }
       ],
+      "latencyMs": 911,
       "file_metrics": {
         "hit_rate": 1,
-        "precision": 0.5,
+        "precision": 0.6667,
         "recall": 1,
-        "mrr": 1
+        "mrr": 0.3333
       }
     },
     {
@@ -336,34 +344,35 @@
         {
           "id": "introvert.md-59",
           "file": "introvert.md",
-          "score": 0.6542
-        },
-        {
-          "id": "networking.md-76",
-          "file": "networking.md",
-          "score": 0.5703
+          "score": 0.0188
         },
         {
           "id": "networking.md-65",
           "file": "networking.md",
-          "score": 0.5661
+          "score": 0.0186
         },
         {
-          "id": "introvert.md-50",
-          "file": "introvert.md",
-          "score": 0.5067
+          "id": "networking.md-76",
+          "file": "networking.md",
+          "score": 0.0183
         },
         {
           "id": "introvert.md-51",
           "file": "introvert.md",
-          "score": 0.5027
+          "score": 0.0179
         },
         {
-          "id": "introvert.md-55",
+          "id": "introvert.md-50",
           "file": "introvert.md",
-          "score": 0.4721
+          "score": 0.0176
+        },
+        {
+          "id": "networking.md-69",
+          "file": "networking.md",
+          "score": 0.017
         }
       ],
+      "latencyMs": 930,
       "file_metrics": {
         "hit_rate": 1,
         "precision": 1,
@@ -383,37 +392,38 @@
         {
           "id": "working-mom.md-131",
           "file": "working-mom.md",
-          "score": 0.5736
-        },
-        {
-          "id": "working-mom.md-149",
-          "file": "working-mom.md",
-          "score": 0.5208
-        },
-        {
-          "id": "working-mom.md-145",
-          "file": "working-mom.md",
-          "score": 0.5105
-        },
-        {
-          "id": "working-mom.md-148",
-          "file": "working-mom.md",
-          "score": 0.4947
+          "score": 0.0187
         },
         {
           "id": "working-mom.md-132",
           "file": "working-mom.md",
-          "score": 0.471
+          "score": 0.0174
         },
         {
           "id": "self-advocacy.md-106",
           "file": "self-advocacy.md",
-          "score": 0.4511
+          "score": 0.0171
+        },
+        {
+          "id": "performance-review.md-81",
+          "file": "performance-review.md",
+          "score": 0.0166
+        },
+        {
+          "id": "working-mom.md-149",
+          "file": "working-mom.md",
+          "score": 0.0161
+        },
+        {
+          "id": "working-mom.md-145",
+          "file": "working-mom.md",
+          "score": 0.0159
         }
       ],
+      "latencyMs": 883,
       "file_metrics": {
         "hit_rate": 1,
-        "precision": 0.8333,
+        "precision": 0.6667,
         "recall": 0.5,
         "mrr": 1
       }
@@ -430,34 +440,35 @@
         {
           "id": "rise2gether-info.md-99",
           "file": "rise2gether-info.md",
-          "score": 0.6541
-        },
-        {
-          "id": "rise2gether-info.md-100",
-          "file": "rise2gether-info.md",
-          "score": 0.6411
+          "score": 0.0188
         },
         {
           "id": "how-to-join.md-23",
           "file": "how-to-join.md",
-          "score": 0.6365
+          "score": 0.0185
+        },
+        {
+          "id": "rise2gether-info.md-100",
+          "file": "rise2gether-info.md",
+          "score": 0.0182
         },
         {
           "id": "rise2gether-info.md-101",
           "file": "rise2gether-info.md",
-          "score": 0.5496
+          "score": 0.0179
         },
         {
-          "id": "working-mom.md-132",
+          "id": "working-mom.md-131",
           "file": "working-mom.md",
-          "score": 0.4548
+          "score": 0.0175
         },
         {
-          "id": "team-building.md-114",
-          "file": "team-building.md",
-          "score": 0.4266
+          "id": "how-to-nego.md-47",
+          "file": "how-to-nego.md",
+          "score": 0.0172
         }
       ],
+      "latencyMs": 1074,
       "file_metrics": {
         "hit_rate": 1,
         "precision": 0.6667,
@@ -476,34 +487,35 @@
         {
           "id": "how-to-join.md-23",
           "file": "how-to-join.md",
-          "score": 0.5558
+          "score": 0.0189
+        },
+        {
+          "id": "team-building.md-118",
+          "file": "team-building.md",
+          "score": 0.0162
         },
         {
           "id": "rise2gether-info.md-100",
           "file": "rise2gether-info.md",
-          "score": 0.5308
+          "score": 0.0161
         },
         {
           "id": "rise2gether-info.md-101",
           "file": "rise2gether-info.md",
-          "score": 0.4551
+          "score": 0.0159
         },
         {
           "id": "rise2gether-info.md-99",
           "file": "rise2gether-info.md",
-          "score": 0.4129
+          "score": 0.0156
         },
         {
           "id": "rise2gether-info.md-102",
           "file": "rise2gether-info.md",
-          "score": 0.3571
-        },
-        {
-          "id": "team-building.md-125",
-          "file": "team-building.md",
-          "score": 0.3525
+          "score": 0.0154
         }
       ],
+      "latencyMs": 1045,
       "file_metrics": {
         "hit_rate": 1,
         "precision": 0.1667,
@@ -518,39 +530,40 @@
       "expected_files": [],
       "retrieved": [
         {
-          "id": "how-to-nego.md-32",
-          "file": "how-to-nego.md",
-          "score": 0.1031
+          "id": "Overcoming-Imposter-Syndrome.md-8",
+          "file": "Overcoming-Imposter-Syndrome.md",
+          "score": 0.0164
         },
         {
           "id": "networking.md-70",
           "file": "networking.md",
-          "score": 0.0692
-        },
-        {
-          "id": "how-to-nego.md-40",
-          "file": "how-to-nego.md",
-          "score": 0.0673
+          "score": 0.0161
         },
         {
           "id": "introvert.md-63",
           "file": "introvert.md",
-          "score": 0.0662
-        },
-        {
-          "id": "team-building.md-129",
-          "file": "team-building.md",
-          "score": 0.0631
+          "score": 0.0159
         },
         {
           "id": "Overcoming-Imposter-Syndrome.md-4",
           "file": "Overcoming-Imposter-Syndrome.md",
-          "score": 0.0622
+          "score": 0.0156
+        },
+        {
+          "id": "Overcoming-Imposter-Syndrome.md-9",
+          "file": "Overcoming-Imposter-Syndrome.md",
+          "score": 0.0154
+        },
+        {
+          "id": "executive-presence.md-20",
+          "file": "executive-presence.md",
+          "score": 0.0152
         }
       ],
+      "latencyMs": 924,
       "off_topic_metrics": {
         "pass": true,
-        "top_score": 0.1031
+        "top_score": 0.0164
       }
     },
     {
@@ -560,39 +573,325 @@
       "expected_files": [],
       "retrieved": [
         {
-          "id": "Overcoming-Imposter-Syndrome.md-4",
-          "file": "Overcoming-Imposter-Syndrome.md",
-          "score": 0.1515
-        },
-        {
           "id": "team-building.md-129",
           "file": "team-building.md",
-          "score": 0.1311
-        },
-        {
-          "id": "working-mom.md-138",
-          "file": "working-mom.md",
-          "score": 0.119
+          "score": 0.0164
         },
         {
           "id": "how-to-nego.md-41",
           "file": "how-to-nego.md",
-          "score": 0.1185
+          "score": 0.0161
         },
         {
-          "id": "team-building.md-127",
-          "file": "team-building.md",
-          "score": 0.1086
+          "id": "Overcoming-Imposter-Syndrome.md-4",
+          "file": "Overcoming-Imposter-Syndrome.md",
+          "score": 0.0159
         },
         {
-          "id": "executive-presence.md-20",
-          "file": "executive-presence.md",
-          "score": 0.1046
+          "id": "working-mom.md-138",
+          "file": "working-mom.md",
+          "score": 0.0156
+        },
+        {
+          "id": "how-to-nego.md-42",
+          "file": "how-to-nego.md",
+          "score": 0.0154
+        },
+        {
+          "id": "Overcoming-Imposter-Syndrome.md-6",
+          "file": "Overcoming-Imposter-Syndrome.md",
+          "score": 0.0152
         }
       ],
+      "latencyMs": 968,
       "off_topic_metrics": {
         "pass": true,
-        "top_score": 0.1515
+        "top_score": 0.0164
+      }
+    },
+    {
+      "id": "Q13",
+      "category": "paraphrase",
+      "query": "why the ability to handle cross function communication is important",
+      "expected_files": [
+        "executive-presence.md",
+        "networking.md"
+      ],
+      "retrieved": [
+        {
+          "id": "performance-review.md-92",
+          "file": "performance-review.md",
+          "score": 0.0187
+        },
+        {
+          "id": "performance-review.md-93",
+          "file": "performance-review.md",
+          "score": 0.0182
+        },
+        {
+          "id": "rise2gether-info.md-103",
+          "file": "rise2gether-info.md",
+          "score": 0.0165
+        },
+        {
+          "id": "performance-review.md-82",
+          "file": "performance-review.md",
+          "score": 0.0159
+        },
+        {
+          "id": "self-advocacy.md-109",
+          "file": "self-advocacy.md",
+          "score": 0.0156
+        },
+        {
+          "id": "networking.md-67",
+          "file": "networking.md",
+          "score": 0.0154
+        }
+      ],
+      "latencyMs": 1049,
+      "file_metrics": {
+        "hit_rate": 1,
+        "precision": 0.1667,
+        "recall": 0.5,
+        "mrr": 0.1667
+      }
+    },
+    {
+      "id": "Q14",
+      "category": "edge_case",
+      "query": "how to land my first job in us?",
+      "expected_files": [
+        "networking.md"
+      ],
+      "retrieved": [
+        {
+          "id": "networking.md-67",
+          "file": "networking.md",
+          "score": 0.0185
+        },
+        {
+          "id": "how-to-nego.md-31",
+          "file": "how-to-nego.md",
+          "score": 0.0181
+        },
+        {
+          "id": "performance-review.md-96",
+          "file": "performance-review.md",
+          "score": 0.0162
+        },
+        {
+          "id": "performance-review.md-81",
+          "file": "performance-review.md",
+          "score": 0.0161
+        },
+        {
+          "id": "rise2gether-info.md-103",
+          "file": "rise2gether-info.md",
+          "score": 0.0156
+        },
+        {
+          "id": "networking.md-66",
+          "file": "networking.md",
+          "score": 0.0154
+        }
+      ],
+      "latencyMs": 868,
+      "file_metrics": {
+        "hit_rate": 1,
+        "precision": 0.3333,
+        "recall": 1,
+        "mrr": 1
+      }
+    },
+    {
+      "id": "Q15",
+      "category": "factual_direct",
+      "query": "How should I handle disagreements with my team?",
+      "expected_files": [
+        "resolve-conflicts.md"
+      ],
+      "retrieved": [
+        {
+          "id": "how-to-nego.md-36",
+          "file": "how-to-nego.md",
+          "score": 0.0189
+        },
+        {
+          "id": "resolve-conflicts.md-98",
+          "file": "resolve-conflicts.md",
+          "score": 0.0185
+        },
+        {
+          "id": "introvert.md-58",
+          "file": "introvert.md",
+          "score": 0.0162
+        },
+        {
+          "id": "how-to-nego.md-41",
+          "file": "how-to-nego.md",
+          "score": 0.0159
+        },
+        {
+          "id": "how-to-nego.md-27",
+          "file": "how-to-nego.md",
+          "score": 0.0156
+        },
+        {
+          "id": "how-to-nego.md-25",
+          "file": "how-to-nego.md",
+          "score": 0.0154
+        }
+      ],
+      "latencyMs": 1135,
+      "file_metrics": {
+        "hit_rate": 1,
+        "precision": 0.1667,
+        "recall": 1,
+        "mrr": 0.5
+      }
+    },
+    {
+      "id": "Q16",
+      "category": "paraphrase",
+      "query": "My boss is being difficult and I don't know how to push back",
+      "expected_files": [
+        "resolve-conflicts.md",
+        "self-advocacy.md"
+      ],
+      "retrieved": [
+        {
+          "id": "how-to-nego.md-36",
+          "file": "how-to-nego.md",
+          "score": 0.0185
+        },
+        {
+          "id": "performance-review.md-96",
+          "file": "performance-review.md",
+          "score": 0.0183
+        },
+        {
+          "id": "executive-presence.md-19",
+          "file": "executive-presence.md",
+          "score": 0.0168
+        },
+        {
+          "id": "resolve-conflicts.md-98",
+          "file": "resolve-conflicts.md",
+          "score": 0.0164
+        },
+        {
+          "id": "how-to-nego.md-41",
+          "file": "how-to-nego.md",
+          "score": 0.0156
+        },
+        {
+          "id": "introvert.md-56",
+          "file": "introvert.md",
+          "score": 0.0154
+        }
+      ],
+      "latencyMs": 1028,
+      "file_metrics": {
+        "hit_rate": 1,
+        "precision": 0.1667,
+        "recall": 0.5,
+        "mrr": 0.25
+      }
+    },
+    {
+      "id": "Q17",
+      "category": "factual_direct",
+      "query": "How do I develop leadership skills outside my day job?",
+      "expected_files": [
+        "team-building.md"
+      ],
+      "retrieved": [
+        {
+          "id": "team-building.md-124",
+          "file": "team-building.md",
+          "score": 0.0189
+        },
+        {
+          "id": "transition.md-130",
+          "file": "transition.md",
+          "score": 0.018
+        },
+        {
+          "id": "team-building.md-125",
+          "file": "team-building.md",
+          "score": 0.0178
+        },
+        {
+          "id": "performance-review.md-88",
+          "file": "performance-review.md",
+          "score": 0.0171
+        },
+        {
+          "id": "team-building.md-126",
+          "file": "team-building.md",
+          "score": 0.0161
+        },
+        {
+          "id": "executive-presence.md-19",
+          "file": "executive-presence.md",
+          "score": 0.0154
+        }
+      ],
+      "latencyMs": 1081,
+      "file_metrics": {
+        "hit_rate": 1,
+        "precision": 0.5,
+        "recall": 1,
+        "mrr": 1
+      }
+    },
+    {
+      "id": "Q18",
+      "category": "paraphrase",
+      "query": "I keep saying sorry for everything and it's holding me back",
+      "expected_files": [
+        "team-building.md",
+        "executive-presence.md"
+      ],
+      "retrieved": [
+        {
+          "id": "team-building.md-119",
+          "file": "team-building.md",
+          "score": 0.0186
+        },
+        {
+          "id": "team-building.md-120",
+          "file": "team-building.md",
+          "score": 0.0185
+        },
+        {
+          "id": "self-advocacy.md-107",
+          "file": "self-advocacy.md",
+          "score": 0.0183
+        },
+        {
+          "id": "Overcoming-Imposter-Syndrome.md-10",
+          "file": "Overcoming-Imposter-Syndrome.md",
+          "score": 0.0177
+        },
+        {
+          "id": "self-advocacy.md-111",
+          "file": "self-advocacy.md",
+          "score": 0.0162
+        },
+        {
+          "id": "how-to-nego.md-35",
+          "file": "how-to-nego.md",
+          "score": 0.0154
+        }
+      ],
+      "latencyMs": 843,
+      "file_metrics": {
+        "hit_rate": 1,
+        "precision": 0.3333,
+        "recall": 0.5,
+        "mrr": 1
       }
     }
   ]

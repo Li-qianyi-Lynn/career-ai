@@ -1,0 +1,68 @@
+name: RAG Eval Regression Check
+
+on:
+  pull_request:
+    paths:
+      - 'knowledge-base/**'
+      - 'lib/rag.ts'
+      - 'lib/bm25.ts'
+      - 'lib/tokenizer.ts'
+      - 'app/api/chat/route.ts'
+      - 'eval/**'
+      - 'scripts/generate-embeddings.ts'
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      # Save committed baselines before eval overwrites them
+      - name: Save baselines
+        run: |
+          cp eval/last-run.json eval/.baseline-retrieval.json
+          cp eval/last-run-generation.json eval/.baseline-generation.json
+
+      # Layer 1: Retrieval (~30s, ~$0.02)
+      - name: Regenerate embeddings + BM25 index
+        run: npm run generate-embeddings
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+
+      - name: Run retrieval eval
+        run: npm run eval:retrieval
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+
+      - name: Check retrieval regression
+        run: npx tsx eval/ci-check.ts eval/.baseline-retrieval.json eval/last-run.json 0.10
+
+      # Layer 2: Generation (~2min, ~$0.08)
+      - name: Run generation eval
+        run: npm run eval:generation
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+
+      - name: Check generation regression
+        run: npx tsx eval/ci-check.ts eval/.baseline-generation.json eval/last-run-generation.json 0.10
+
+      # Upload results as artifacts for inspection
+      - name: Upload eval results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-results
+          path: |
+            eval/last-run.json
+            eval/last-run-generation.json

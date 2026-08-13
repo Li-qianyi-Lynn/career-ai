@@ -14,8 +14,9 @@ import path from 'path'
 
 config({ path: path.join(process.cwd(), '.env.local') })
 
+import Anthropic from '@anthropic-ai/sdk'
 import OpenAI from 'openai'
-import { loadEmbeddings, retrieve } from '../lib/rag'
+import { loadBm25Index, loadEmbeddings, retrieve } from '../lib/rag'
 import {
   computeFileMetrics,
   computeOffTopicMetrics,
@@ -45,6 +46,18 @@ async function main(): Promise<void> {
     process.exit(1)
   }
 
+  const bm25Index = loadBm25Index()
+  const retrievalMode: 'hybrid_rrf' | 'vector_only' = bm25Index
+    ? 'hybrid_rrf'
+    : 'vector_only'
+  if (bm25Index) {
+    console.log(
+      `BM25 index loaded: ${bm25Index.numDocs} docs, ${bm25Index.dictionary.size} terms`
+    )
+  } else {
+    console.log('No BM25 index found — running vector-only mode')
+  }
+
   const openaiKey = process.env.OPENAI_API_KEY
   if (!openaiKey) {
     console.error('OPENAI_API_KEY required. Add it to .env.local.')
@@ -52,12 +65,24 @@ async function main(): Promise<void> {
   }
   const openai = new OpenAI({ apiKey: openaiKey })
 
+  const anthropicKey = process.env.ANTHROPIC_API_KEY
+  const anthropic = anthropicKey
+    ? new Anthropic({ apiKey: anthropicKey })
+    : undefined
+  if (anthropic) {
+    console.log('Query rewriting enabled (Anthropic key found)')
+  } else {
+    console.log('No ANTHROPIC_API_KEY — running without query rewriting')
+  }
+
   console.log(`\nRunning ${golden.length} test cases...\n`)
 
   const results: PerQueryResult[] = []
 
   for (const tc of golden) {
-    const chunks = await retrieve(tc.query, { topK: 6, openai })
+    const t0 = performance.now()
+    const chunks = await retrieve(tc.query, { topK: 6, openai, anthropic })
+    const latencyMs = Math.round(performance.now() - t0)
     const retrievedRecords = chunks.map((c) => ({
       id: c.id,
       file: c.file,
@@ -70,6 +95,7 @@ async function main(): Promise<void> {
       query: tc.query,
       expected_files: tc.expected_files,
       retrieved: retrievedRecords,
+      latencyMs,
     }
 
     if (tc.expected_files.length > 0) {
@@ -100,9 +126,18 @@ async function main(): Promise<void> {
 
   const aggregate = aggregateResults(results)
 
+  // Compute p95 latency
+  const latencies = results
+    .map((r) => r.latencyMs ?? 0)
+    .sort((a, b) => a - b)
+  const p95Index = Math.ceil(0.95 * latencies.length) - 1
+  const latencyP95 = latencies[p95Index]
+
   const output: RunOutput = {
     timestamp: new Date().toISOString(),
+    retrieval_mode: retrievalMode,
     aggregate,
+    latency_p95_ms: latencyP95,
     per_query: results,
   }
 
@@ -156,7 +191,7 @@ function printSummary(out: RunOutput): void {
 
   console.log(`\n${'='.repeat(70)}`)
   console.log(`RAG Retrieval Eval`)
-  console.log(`${out.timestamp}`)
+  console.log(`${out.timestamp}  mode=${out.retrieval_mode ?? 'unknown'}`)
   console.log('='.repeat(70))
 
   console.log('\nOVERALL')
@@ -167,6 +202,9 @@ function printSummary(out: RunOutput): void {
     console.log(
       `  Off-topic pass rate ${fmtNum(overall.off_topic_pass_rate)}`
     )
+  }
+  if (out.latency_p95_ms !== undefined) {
+    console.log(`  Latency p95 ${out.latency_p95_ms}ms`)
   }
 
   console.log('\nBY CATEGORY')

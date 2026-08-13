@@ -23,6 +23,7 @@ import path from 'path'
 
 config({ path: path.join(process.cwd(), '.env.local') })
 
+import Anthropic from '@anthropic-ai/sdk'
 import { NextRequest } from 'next/server'
 import OpenAI from 'openai'
 import { POST as chatHandler } from '../app/api/chat/route'
@@ -103,6 +104,7 @@ async function main(): Promise<void> {
     process.exit(1)
   }
   const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY })
+  const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY })
 
   console.log(`\nRunning ${golden.length} generation checks...\n`)
 
@@ -111,7 +113,7 @@ async function main(): Promise<void> {
   for (const tc of golden) {
     process.stdout.write(`  ${tc.id}  ${tc.category.padEnd(16)} ... `)
 
-    const chunks = await retrieve(tc.query, { topK: 6, openai })
+    const chunks = await retrieve(tc.query, { topK: 6, openai, anthropic })
     const chunkTexts = chunks.map((c) => c.text)
     const retrievedFiles = Array.from(new Set(chunks.map((c) => c.file)))
 
