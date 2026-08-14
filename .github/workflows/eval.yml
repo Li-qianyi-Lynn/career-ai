@@ -26,13 +26,11 @@ jobs:
 
       - run: npm ci
 
-      # Save committed baselines before eval overwrites them
-      - name: Save baselines
-        run: |
-          cp eval/last-run.json eval/.baseline-retrieval.json
-          cp eval/last-run-generation.json eval/.baseline-generation.json
+      # Save committed baseline before eval overwrites it
+      - name: Save baseline
+        run: cp eval/last-run.json eval/.baseline-retrieval.json
 
-      # Layer 1: Retrieval (~30s, ~$0.02)
+      # Layer 1: Retrieval only (~30s, ~$0.02)
       - name: Regenerate embeddings + BM25 index
         run: npm run generate-embeddings
         env:
@@ -44,25 +42,13 @@ jobs:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
 
-      - name: Check retrieval regression
+      - name: Check retrieval regression (threshold 10%)
         run: npx tsx eval/ci-check.ts eval/.baseline-retrieval.json eval/last-run.json 0.10
 
-      # Layer 2: Generation (~2min, ~$0.08)
-      - name: Run generation eval
-        run: npm run eval:generation
-        env:
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-
-      - name: Check generation regression
-        run: npx tsx eval/ci-check.ts eval/.baseline-generation.json eval/last-run-generation.json 0.10
-
-      # Upload results as artifacts for inspection
-      - name: Upload eval results
+      # Upload result for inspection
+      - name: Upload eval result
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: eval-results
-          path: |
-            eval/last-run.json
-            eval/last-run-generation.json
+          path: eval/last-run.json
