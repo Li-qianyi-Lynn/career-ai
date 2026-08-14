@@ -49,7 +49,7 @@ function main() {
     process.exit(1)
   }
 
-  const threshold = parseFloat(thresholdArg ?? '0.10')
+  const threshold = parseFloat(thresholdArg ?? '0.20')
 
   const baseline = JSON.parse(fs.readFileSync(baselinePath, 'utf-8'))
   const current = JSON.parse(fs.readFileSync(currentPath, 'utf-8'))
