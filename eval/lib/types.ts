@@ -42,6 +42,8 @@ export interface PerQueryResult {
   file_metrics?: FileLevelMetrics
   /** Only set when expected_files is empty. */
   off_topic_metrics?: OffTopicMetrics
+  /** Retrieval latency in milliseconds */
+  latencyMs?: number
 }
 
 export interface CategoryAggregate {
@@ -55,10 +57,12 @@ export interface CategoryAggregate {
 
 export interface RunOutput {
   timestamp: string
+  retrieval_mode?: 'hybrid_rrf' | 'vector_only'
   aggregate: {
     overall: CategoryAggregate
     by_category: Record<string, CategoryAggregate>
   }
+  latency_p95_ms?: number
   per_query: PerQueryResult[]
 }
 

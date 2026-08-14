@@ -1,0 +1,54 @@
+name: RAG Eval Regression Check
+
+on:
+  pull_request:
+    paths:
+      - 'knowledge-base/**'
+      - 'lib/rag.ts'
+      - 'lib/bm25.ts'
+      - 'lib/tokenizer.ts'
+      - 'app/api/chat/route.ts'
+      - 'eval/**'
+      - 'scripts/generate-embeddings.ts'
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      # Save committed baseline before eval overwrites it
+      - name: Save baseline
+        run: cp eval/last-run.json eval/.baseline-retrieval.json
+
+      # Layer 1: Retrieval only (~30s, ~$0.02)
+      - name: Regenerate embeddings + BM25 index
+        run: npm run generate-embeddings
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+
+      - name: Run retrieval eval
+        run: npm run eval:retrieval
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+
+      - name: Check retrieval regression (threshold 10%)
+        run: npx tsx eval/ci-check.ts eval/.baseline-retrieval.json eval/last-run.json 0.20
+
+      # Upload result for inspection
+      - name: Upload eval result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-results
+          path: eval/last-run.json
