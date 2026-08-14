@@ -163,11 +163,11 @@ async function rewriteQuery(
 ): Promise<string> {
   const response = await anthropic.messages.create({
     model: 'claude-haiku-4-5-20251001',
-    max_tokens: 150,
+    max_tokens: 60,
     messages: [
       {
         role: 'user',
-        content: `Rewrite this user question into a clear, explicit search query for a career development knowledge base. Replace colloquial language with standard terms. Output ONLY the rewritten query, nothing else.
+        content: `Rewrite this user question into a single clear search query for a career development knowledge base. Replace colloquial language with standard terms. Output ONLY one short query (under 20 words), nothing else.
 
 User question: "${query}"`,
       },
